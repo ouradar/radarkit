@@ -631,6 +631,11 @@ static void *momentEngineCore(void *in) {
             }
             #endif
 
+            // Intrapulse velocity fits of this ray (only when attached; uses the scratch before it is converted)
+            if (engine->intrapulse) {
+                RKIntrapulseProcessRay(engine, io, space, pulses, path.length);
+            }
+
             // Fill in the ray with SNR and SQI censoring, 16-bit and 8-bit data
             makeRayFromScratch(space, ray);
             ray->header.s |= RKRayStatusProcessed;
@@ -692,7 +697,11 @@ static void *momentEngineCore(void *in) {
         ray->header.pulseCount = path.length + 1;
         ray->header.marker = marker;
         ray->header.s ^= RKRayStatusProcessing;
-        ray->header.s |= RKRayStatusReady;
+        if (engine->intrapulse) {
+            RKIntrapulseRayDone(engine, io, ray);
+        } else {
+            ray->header.s |= RKRayStatusReady;
+        }
 
         // Status of the ray
         iu = RKNextNModuloS(iu, engine->coreCount, RKBufferSSlotCount);
@@ -1353,6 +1362,9 @@ RKMomentEngine *RKMomentEngineInit(void) {
 void RKMomentEngineFree(RKMomentEngine *engine) {
     if (engine->state & RKEngineStateWantActive) {
         RKMomentEngineStop(engine);
+    }
+    if (engine->intrapulse) {
+        RKIntrapulseDetach(engine);
     }
     if (engine->momentSource) {
         free(engine->momentSource);

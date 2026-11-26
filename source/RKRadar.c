@@ -1782,6 +1782,12 @@ int RKGoLive(RKRadar *radar) {
         // Now, we start the engines
         RKPulseEngineStart(radar->pulseEngine);
         RKPulseRingFilterEngineStart(radar->pulseRingFilterEngine);
+        // Intrapulse-guided velocity: on by default (RKIntrapulse.h), off with RKSetIntrapulseVelocity() or 'di 0'
+        if (RKIntrapulseDefaultOn && radar->momentEngine->intrapulse == NULL) {
+            RKIntrapulseAttach(radar->momentEngine, NULL);
+        } else {
+            RKIntrapulseReset(radar->momentEngine);
+        }
         RKMomentEngineStart(radar->momentEngine);
         RKHealthEngineStart(radar->healthEngine);
         // After all the engines started, we monitor them. This engine should be stopped before stopping the engines.
@@ -2157,6 +2163,7 @@ int RKSoftRestart(RKRadar *radar) {
     }
     RKClearPulseBuffer(radar->pulses, radar->desc.pulseBufferDepth);
     RKClearRayBuffer(radar->rays, radar->desc.rayBufferDepth);
+    RKIntrapulseReset(radar->momentEngine);
 
     // Restore the waveform
     RKSetWaveform(radar, radar->waveform);
@@ -2262,6 +2269,18 @@ int RKExecuteCommand(RKRadar *radar, const char *commandString, char * _Nullable
                             if (string) {
                                 snprintf(string, RKMaximumStringLength, "ACK. Ring filter disabled." RKEOL);
                             }
+                        }
+                        break;
+                    case 'i':
+                        // 'di' - Intrapulse-guided velocity on / off
+                        k = sscanf(&commandString[2], "%d", &ival);
+                        if (k == 1) {
+                            RKSetIntrapulseVelocity(radar, ival != 0);
+                            if (string) {
+                                snprintf(string, RKMaximumStringLength, "ACK. Intrapulse velocity %s." RKEOL, ival ? "on" : "off");
+                            }
+                        } else if (string) {
+                            snprintf(string, RKMaximumStringLength, "ACK. Intrapulse velocity is %s." RKEOL, radar->momentEngine->intrapulse ? "on" : "off");
                         }
                         break;
                     case 'm':
@@ -2409,6 +2428,7 @@ int RKExecuteCommand(RKRadar *radar, const char *commandString, char * _Nullable
                                 "            - 2 - MultiLag-2 = Pulse Pair\n"
                                 "            - 3 - MultiLag-3\n"
                                 "            - 4 - MultiLag-4\n"
+                                "        i - intrapulse-guided velocity: 1 on, 0 off, or query if PARAMETER is not set\n"
                                 "        n - override noise values or query noise values if PARAMETER is not set\n"
                                 "        N - same as n but values in dB\n"
                                 "        r - restart internal engines\n"

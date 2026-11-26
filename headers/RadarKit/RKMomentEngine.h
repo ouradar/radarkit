@@ -18,6 +18,7 @@
 #include <RadarKit/RKCalibrator.h>
 #include <RadarKit/RKPulsePairATSR.h>
 #include <RadarKit/RKGMAP.h>
+#include <RadarKit/RKIntrapulse.h>
 
 typedef struct rk_moment_worker RKMomentWorker;
 typedef struct rk_moment_engine RKMomentEngine;
@@ -85,6 +86,9 @@ struct rk_moment_engine {
     float                            maxWorkerLag;
     uint32_t                         almostFull;
     size_t                           memoryUsage;
+
+    // Intrapulse-guided velocity (NULL unless attached, see RKIntrapulse.h)
+    void                             *intrapulse;
 };
 
 RKMomentEngine *RKMomentEngineInit(void);
