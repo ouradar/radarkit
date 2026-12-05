@@ -1222,7 +1222,7 @@ struct_rk_iqz._fields_ = [
 
 RKIQZ = struct_rk_iqz# RKTypes.h: 244
 
-# RKTypes.h: 254
+# RKTypes.h: 255
 class struct_rk_modulo_path(Structure):
     pass
 
@@ -1232,17 +1232,19 @@ struct_rk_modulo_path.__slots__ = [
     'length',
     'modulo',
     'planIndex',
+    'identifier',
 ]
 struct_rk_modulo_path._fields_ = [
     ('origin', uint32_t),
     ('length', uint32_t),
     ('modulo', uint32_t),
     ('planIndex', uint32_t),
+    ('identifier', RKIdentifier),
 ]
 
-RKModuloPath = struct_rk_modulo_path# RKTypes.h: 254
+RKModuloPath = struct_rk_modulo_path# RKTypes.h: 255
 
-# RKTypes.h: 260
+# RKTypes.h: 261
 class struct_anon_65(Structure):
     pass
 
@@ -1254,7 +1256,7 @@ struct_anon_65._fields_ = [
     ('byte', RKByte * int(4)),
 ]
 
-# RKTypes.h: 261
+# RKTypes.h: 262
 class struct_anon_66(Structure):
     pass
 
@@ -1272,7 +1274,7 @@ struct_anon_66._fields_ = [
     ('u8_4', uint8_t),
 ]
 
-# RKTypes.h: 262
+# RKTypes.h: 263
 class struct_anon_67(Structure):
     pass
 
@@ -1290,7 +1292,7 @@ struct_anon_67._fields_ = [
     ('i8_4', c_int8),
 ]
 
-# RKTypes.h: 263
+# RKTypes.h: 264
 class struct_anon_68(Structure):
     pass
 
@@ -1304,7 +1306,7 @@ struct_anon_68._fields_ = [
     ('u16_2', uint16_t),
 ]
 
-# RKTypes.h: 264
+# RKTypes.h: 265
 class struct_anon_69(Structure):
     pass
 
@@ -1318,7 +1320,7 @@ struct_anon_69._fields_ = [
     ('i16_2', c_int16),
 ]
 
-# RKTypes.h: 265
+# RKTypes.h: 266
 class struct_anon_70(Structure):
     pass
 
@@ -1330,7 +1332,7 @@ struct_anon_70._fields_ = [
     ('u32', uint32_t),
 ]
 
-# RKTypes.h: 266
+# RKTypes.h: 267
 class struct_anon_71(Structure):
     pass
 
@@ -1342,7 +1344,7 @@ struct_anon_71._fields_ = [
     ('i32', c_int32),
 ]
 
-# RKTypes.h: 267
+# RKTypes.h: 268
 class struct_anon_72(Structure):
     pass
 
@@ -1354,7 +1356,7 @@ struct_anon_72._fields_ = [
     ('f', c_float),
 ]
 
-# RKTypes.h: 268
+# RKTypes.h: 269
 class union_rk_four_byte(Union):
     pass
 
@@ -1390,9 +1392,9 @@ union_rk_four_byte._fields_ = [
     ('unnamed_8', struct_anon_72),
 ]
 
-RKFourByte = union_rk_four_byte# RKTypes.h: 268
+RKFourByte = union_rk_four_byte# RKTypes.h: 269
 
-# RKTypes.h: 274
+# RKTypes.h: 275
 class struct_anon_73(Structure):
     pass
 
@@ -1408,7 +1410,7 @@ struct_anon_73._fields_ = [
     ('s', uint8_t, 1),
 ]
 
-# RKTypes.h: 281
+# RKTypes.h: 282
 class union_rk_half_float_t(Union):
     pass
 
@@ -1427,9 +1429,9 @@ union_rk_half_float_t._fields_ = [
     ('word', uint16_t),
 ]
 
-RKWordFloat16 = union_rk_half_float_t# RKTypes.h: 281
+RKWordFloat16 = union_rk_half_float_t# RKTypes.h: 282
 
-# RKTypes.h: 287
+# RKTypes.h: 288
 class struct_anon_74(Structure):
     pass
 
@@ -1445,7 +1447,7 @@ struct_anon_74._fields_ = [
     ('s', uint8_t, 1),
 ]
 
-# RKTypes.h: 295
+# RKTypes.h: 296
 class union_rk_single_float_t(Union):
     pass
 
@@ -1466,9 +1468,9 @@ union_rk_single_float_t._fields_ = [
     ('value', c_float),
 ]
 
-RKWordFloat32 = union_rk_single_float_t# RKTypes.h: 295
+RKWordFloat32 = union_rk_single_float_t# RKTypes.h: 296
 
-# RKTypes.h: 301
+# RKTypes.h: 302
 class struct_anon_75(Structure):
     pass
 
@@ -1484,7 +1486,7 @@ struct_anon_75._fields_ = [
     ('s', uint8_t, 1),
 ]
 
-# RKTypes.h: 309
+# RKTypes.h: 310
 class union_rk_double_float_t(Union):
     pass
 
@@ -1505,9 +1507,9 @@ union_rk_double_float_t._fields_ = [
     ('value', c_double),
 ]
 
-RKWordFloat64 = union_rk_double_float_t# RKTypes.h: 309
+RKWordFloat64 = union_rk_double_float_t# RKTypes.h: 310
 
-# RKTypes.h: 312
+# RKTypes.h: 313
 class struct_anon_76(Structure):
     pass
 
@@ -1541,7 +1543,7 @@ struct_anon_76._fields_ = [
     ('upperBoundFrequency', c_float),
 ]
 
-# RKTypes.h: 327
+# RKTypes.h: 328
 class union_rk_filter_anchor(Union):
     pass
 
@@ -1558,1515 +1560,1515 @@ union_rk_filter_anchor._fields_ = [
     ('bytes', c_char * int(64)),
 ]
 
-RKFilterAnchor = union_rk_filter_anchor# RKTypes.h: 327
+RKFilterAnchor = union_rk_filter_anchor# RKTypes.h: 328
 
-RKFilterAnchorGroup = RKFilterAnchor * int(8)# RKTypes.h: 329
+RKFilterAnchorGroup = RKFilterAnchor * int(8)# RKTypes.h: 330
 
-enum_anon_77 = c_int# RKTypes.h: 427
+enum_anon_77 = c_int# RKTypes.h: 428
 
-RKResultSuccess = 0# RKTypes.h: 427
+RKResultSuccess = 0# RKTypes.h: 428
 
-RKResultTooBig = (RKResultSuccess + 1)# RKTypes.h: 427
+RKResultTooBig = (RKResultSuccess + 1)# RKTypes.h: 428
 
-RKResultTimeout = (RKResultTooBig + 1)# RKTypes.h: 427
+RKResultTimeout = (RKResultTooBig + 1)# RKTypes.h: 428
 
-RKResultNullInput = (RKResultTimeout + 1)# RKTypes.h: 427
+RKResultNullInput = (RKResultTimeout + 1)# RKTypes.h: 428
 
-RKResultInconsistency = (RKResultNullInput + 1)# RKTypes.h: 427
+RKResultInconsistency = (RKResultNullInput + 1)# RKTypes.h: 428
 
-RKResultEngineNotWired = (RKResultInconsistency + 1)# RKTypes.h: 427
+RKResultEngineNotWired = (RKResultInconsistency + 1)# RKTypes.h: 428
 
-RKResultEngineNotActive = (RKResultEngineNotWired + 1)# RKTypes.h: 427
+RKResultEngineNotActive = (RKResultEngineNotWired + 1)# RKTypes.h: 428
 
-RKResultIncompleteSend = (RKResultEngineNotActive + 1)# RKTypes.h: 427
+RKResultIncompleteSend = (RKResultEngineNotActive + 1)# RKTypes.h: 428
 
-RKResultIncompleteReceive = (RKResultIncompleteSend + 1)# RKTypes.h: 427
+RKResultIncompleteReceive = (RKResultIncompleteSend + 1)# RKTypes.h: 428
 
-RKResultIncompleteTransceiver = (RKResultIncompleteReceive + 1)# RKTypes.h: 427
+RKResultIncompleteTransceiver = (RKResultIncompleteReceive + 1)# RKTypes.h: 428
 
-RKResultIncompletePedestal = (RKResultIncompleteTransceiver + 1)# RKTypes.h: 427
+RKResultIncompletePedestal = (RKResultIncompleteTransceiver + 1)# RKTypes.h: 428
 
-RKResultIncompleteHealthRelay = (RKResultIncompletePedestal + 1)# RKTypes.h: 427
+RKResultIncompleteHealthRelay = (RKResultIncompletePedestal + 1)# RKTypes.h: 428
 
-RKResultIncompleteControl = (RKResultIncompleteHealthRelay + 1)# RKTypes.h: 427
+RKResultIncompleteControl = (RKResultIncompleteHealthRelay + 1)# RKTypes.h: 428
 
-RKResultIncompleteWaveformCalibration = (RKResultIncompleteControl + 1)# RKTypes.h: 427
+RKResultIncompleteWaveformCalibration = (RKResultIncompleteControl + 1)# RKTypes.h: 428
 
-RKResultIncompleteProductDescription = (RKResultIncompleteWaveformCalibration + 1)# RKTypes.h: 427
+RKResultIncompleteProductDescription = (RKResultIncompleteWaveformCalibration + 1)# RKTypes.h: 428
 
-RKResultIncompleteScanDescription = (RKResultIncompleteProductDescription + 1)# RKTypes.h: 427
+RKResultIncompleteScanDescription = (RKResultIncompleteProductDescription + 1)# RKTypes.h: 428
 
-RKResultErrorCreatingOperatorRoutine = (RKResultIncompleteScanDescription + 1)# RKTypes.h: 427
+RKResultErrorCreatingOperatorRoutine = (RKResultIncompleteScanDescription + 1)# RKTypes.h: 428
 
-RKResultErrorCreatingOperatorCommandRoutine = (RKResultErrorCreatingOperatorRoutine + 1)# RKTypes.h: 427
+RKResultErrorCreatingOperatorCommandRoutine = (RKResultErrorCreatingOperatorRoutine + 1)# RKTypes.h: 428
 
-RKResultErrorCreatingClientRoutine = (RKResultErrorCreatingOperatorCommandRoutine + 1)# RKTypes.h: 427
+RKResultErrorCreatingClientRoutine = (RKResultErrorCreatingOperatorCommandRoutine + 1)# RKTypes.h: 428
 
-RKResultSDToFDError = (RKResultErrorCreatingClientRoutine + 1)# RKTypes.h: 427
+RKResultSDToFDError = (RKResultErrorCreatingClientRoutine + 1)# RKTypes.h: 428
 
-RKResultNoPulseBuffer = (RKResultSDToFDError + 1)# RKTypes.h: 427
+RKResultNoPulseBuffer = (RKResultSDToFDError + 1)# RKTypes.h: 428
 
-RKResultNoRayBuffer = (RKResultNoPulseBuffer + 1)# RKTypes.h: 427
+RKResultNoRayBuffer = (RKResultNoPulseBuffer + 1)# RKTypes.h: 428
 
-RKResultNoPulseCompressionEngine = (RKResultNoRayBuffer + 1)# RKTypes.h: 427
+RKResultNoPulseCompressionEngine = (RKResultNoRayBuffer + 1)# RKTypes.h: 428
 
-RKResultNoPulseRingEngine = (RKResultNoPulseCompressionEngine + 1)# RKTypes.h: 427
+RKResultNoPulseRingEngine = (RKResultNoPulseCompressionEngine + 1)# RKTypes.h: 428
 
-RKResultNoMomentEngine = (RKResultNoPulseRingEngine + 1)# RKTypes.h: 427
+RKResultNoMomentEngine = (RKResultNoPulseRingEngine + 1)# RKTypes.h: 428
 
-RKResultFailedToStartCompressionCore = (RKResultNoMomentEngine + 1)# RKTypes.h: 427
+RKResultFailedToStartCompressionCore = (RKResultNoMomentEngine + 1)# RKTypes.h: 428
 
-RKResultFailedToStartRingCore = (RKResultFailedToStartCompressionCore + 1)# RKTypes.h: 427
+RKResultFailedToStartRingCore = (RKResultFailedToStartCompressionCore + 1)# RKTypes.h: 428
 
-RKResultFailedToStartPulseWatcher = (RKResultFailedToStartRingCore + 1)# RKTypes.h: 427
+RKResultFailedToStartPulseWatcher = (RKResultFailedToStartRingCore + 1)# RKTypes.h: 428
 
-RKResultFailedToStartRingPulseWatcher = (RKResultFailedToStartPulseWatcher + 1)# RKTypes.h: 427
+RKResultFailedToStartRingPulseWatcher = (RKResultFailedToStartPulseWatcher + 1)# RKTypes.h: 428
 
-RKResultFailedToInitiateSemaphore = (RKResultFailedToStartRingPulseWatcher + 1)# RKTypes.h: 427
+RKResultFailedToInitiateSemaphore = (RKResultFailedToStartRingPulseWatcher + 1)# RKTypes.h: 428
 
-RKResultFailedToRetrieveSemaphore = (RKResultFailedToInitiateSemaphore + 1)# RKTypes.h: 427
+RKResultFailedToRetrieveSemaphore = (RKResultFailedToInitiateSemaphore + 1)# RKTypes.h: 428
 
-RKResultFailedToAllocateFFTSpace = (RKResultFailedToRetrieveSemaphore + 1)# RKTypes.h: 427
+RKResultFailedToAllocateFFTSpace = (RKResultFailedToRetrieveSemaphore + 1)# RKTypes.h: 428
 
-RKResultFailedToAllocateFilter = (RKResultFailedToAllocateFFTSpace + 1)# RKTypes.h: 427
+RKResultFailedToAllocateFilter = (RKResultFailedToAllocateFFTSpace + 1)# RKTypes.h: 428
 
-RKResultFailedToAllocateDutyCycleBuffer = (RKResultFailedToAllocateFilter + 1)# RKTypes.h: 427
+RKResultFailedToAllocateDutyCycleBuffer = (RKResultFailedToAllocateFilter + 1)# RKTypes.h: 428
 
-RKResultFailedToAllocateScratchSpace = (RKResultFailedToAllocateDutyCycleBuffer + 1)# RKTypes.h: 427
+RKResultFailedToAllocateScratchSpace = (RKResultFailedToAllocateDutyCycleBuffer + 1)# RKTypes.h: 428
 
-RKResultFailedToSetWaveform = (RKResultFailedToAllocateScratchSpace + 1)# RKTypes.h: 427
+RKResultFailedToSetWaveform = (RKResultFailedToAllocateScratchSpace + 1)# RKTypes.h: 428
 
-RKResultFailedToSetFilter = (RKResultFailedToSetWaveform + 1)# RKTypes.h: 427
+RKResultFailedToSetFilter = (RKResultFailedToSetWaveform + 1)# RKTypes.h: 428
 
-RKResultEngineDeactivatedMultipleTimes = (RKResultFailedToSetFilter + 1)# RKTypes.h: 427
+RKResultEngineDeactivatedMultipleTimes = (RKResultFailedToSetFilter + 1)# RKTypes.h: 428
 
-RKResultFailedToStartMomentCore = (RKResultEngineDeactivatedMultipleTimes + 1)# RKTypes.h: 427
+RKResultFailedToStartMomentCore = (RKResultEngineDeactivatedMultipleTimes + 1)# RKTypes.h: 428
 
-RKResultFailedToStartPulseGatherer = (RKResultFailedToStartMomentCore + 1)# RKTypes.h: 427
+RKResultFailedToStartPulseGatherer = (RKResultFailedToStartMomentCore + 1)# RKTypes.h: 428
 
-RKResultUnableToChangeCoreCounts = (RKResultFailedToStartPulseGatherer + 1)# RKTypes.h: 427
+RKResultUnableToChangeCoreCounts = (RKResultFailedToStartPulseGatherer + 1)# RKTypes.h: 428
 
-RKResultFailedToStartPedestalWorker = (RKResultUnableToChangeCoreCounts + 1)# RKTypes.h: 427
+RKResultFailedToStartPedestalWorker = (RKResultUnableToChangeCoreCounts + 1)# RKTypes.h: 428
 
-RKResultFailedToGetVacantPosition = (RKResultFailedToStartPedestalWorker + 1)# RKTypes.h: 427
+RKResultFailedToGetVacantPosition = (RKResultFailedToStartPedestalWorker + 1)# RKTypes.h: 428
 
-RKResultFailedToGetVacantHealth = (RKResultFailedToGetVacantPosition + 1)# RKTypes.h: 427
+RKResultFailedToGetVacantHealth = (RKResultFailedToGetVacantPosition + 1)# RKTypes.h: 428
 
-RKResultFailedToStartRayGatherer = (RKResultFailedToGetVacantHealth + 1)# RKTypes.h: 427
+RKResultFailedToStartRayGatherer = (RKResultFailedToGetVacantHealth + 1)# RKTypes.h: 428
 
-RKResultFailedToStartHealthWorker = (RKResultFailedToStartRayGatherer + 1)# RKTypes.h: 427
+RKResultFailedToStartHealthWorker = (RKResultFailedToStartRayGatherer + 1)# RKTypes.h: 428
 
-RKResultFailedToStartPulseRecorder = (RKResultFailedToStartHealthWorker + 1)# RKTypes.h: 427
+RKResultFailedToStartPulseRecorder = (RKResultFailedToStartHealthWorker + 1)# RKTypes.h: 428
 
-RKResultFailedToStartPedestalMonitor = (RKResultFailedToStartPulseRecorder + 1)# RKTypes.h: 427
+RKResultFailedToStartPedestalMonitor = (RKResultFailedToStartPulseRecorder + 1)# RKTypes.h: 428
 
-RKResultFailedToStartpedestalVcpEngine = (RKResultFailedToStartPedestalMonitor + 1)# RKTypes.h: 427
+RKResultFailedToStartpedestalVcpEngine = (RKResultFailedToStartPedestalMonitor + 1)# RKTypes.h: 428
 
-RKResultFailedToStartFileManager = (RKResultFailedToStartpedestalVcpEngine + 1)# RKTypes.h: 427
+RKResultFailedToStartFileManager = (RKResultFailedToStartpedestalVcpEngine + 1)# RKTypes.h: 428
 
-RKResultFailedToStartFileRemover = (RKResultFailedToStartFileManager + 1)# RKTypes.h: 427
+RKResultFailedToStartFileRemover = (RKResultFailedToStartFileManager + 1)# RKTypes.h: 428
 
-RKResultFailedToStartTransceiver = (RKResultFailedToStartFileRemover + 1)# RKTypes.h: 427
+RKResultFailedToStartTransceiver = (RKResultFailedToStartFileRemover + 1)# RKTypes.h: 428
 
-RKResultFailedToStartPedestal = (RKResultFailedToStartTransceiver + 1)# RKTypes.h: 427
+RKResultFailedToStartPedestal = (RKResultFailedToStartTransceiver + 1)# RKTypes.h: 428
 
-RKResultFailedToStartHealthRelay = (RKResultFailedToStartPedestal + 1)# RKTypes.h: 427
+RKResultFailedToStartHealthRelay = (RKResultFailedToStartPedestal + 1)# RKTypes.h: 428
 
-RKResultPreferenceFileNotFound = (RKResultFailedToStartHealthRelay + 1)# RKTypes.h: 427
+RKResultPreferenceFileNotFound = (RKResultFailedToStartHealthRelay + 1)# RKTypes.h: 428
 
-RKResultPreferenceKeywordNotFound = (RKResultPreferenceFileNotFound + 1)# RKTypes.h: 427
+RKResultPreferenceKeywordNotFound = (RKResultPreferenceFileNotFound + 1)# RKTypes.h: 428
 
-RKResultFailedToMeasureNoise = (RKResultPreferenceKeywordNotFound + 1)# RKTypes.h: 427
+RKResultFailedToMeasureNoise = (RKResultPreferenceKeywordNotFound + 1)# RKTypes.h: 428
 
-RKResultFailedToEstimateNoise = (RKResultFailedToMeasureNoise + 1)# RKTypes.h: 427
+RKResultFailedToEstimateNoise = (RKResultFailedToMeasureNoise + 1)# RKTypes.h: 428
 
-RKResultFailedToCreateFileRemover = (RKResultFailedToEstimateNoise + 1)# RKTypes.h: 427
+RKResultFailedToCreateFileRemover = (RKResultFailedToEstimateNoise + 1)# RKTypes.h: 428
 
-RKResultFileManagerBufferNotResuable = (RKResultFailedToCreateFileRemover + 1)# RKTypes.h: 427
+RKResultFileManagerBufferNotResuable = (RKResultFailedToCreateFileRemover + 1)# RKTypes.h: 428
 
-RKResultInvalidMomentParameters = (RKResultFileManagerBufferNotResuable + 1)# RKTypes.h: 427
+RKResultInvalidMomentParameters = (RKResultFileManagerBufferNotResuable + 1)# RKTypes.h: 428
 
-RKResultFailedToCreateUnitWorker = (RKResultInvalidMomentParameters + 1)# RKTypes.h: 427
+RKResultFailedToCreateUnitWorker = (RKResultInvalidMomentParameters + 1)# RKTypes.h: 428
 
-RKResultFailedToStartHostWatcher = (RKResultFailedToCreateUnitWorker + 1)# RKTypes.h: 427
+RKResultFailedToStartHostWatcher = (RKResultFailedToCreateUnitWorker + 1)# RKTypes.h: 428
 
-RKResultFailedToStartHostPinger = (RKResultFailedToStartHostWatcher + 1)# RKTypes.h: 427
+RKResultFailedToStartHostPinger = (RKResultFailedToStartHostWatcher + 1)# RKTypes.h: 428
 
-RKResultFailedToExecuteCommand = (RKResultFailedToStartHostPinger + 1)# RKTypes.h: 427
+RKResultFailedToExecuteCommand = (RKResultFailedToStartHostPinger + 1)# RKTypes.h: 428
 
-RKResultFailedToSetVCP = (RKResultFailedToExecuteCommand + 1)# RKTypes.h: 427
+RKResultFailedToSetVCP = (RKResultFailedToExecuteCommand + 1)# RKTypes.h: 428
 
-RKResultFailedToAddHost = (RKResultFailedToSetVCP + 1)# RKTypes.h: 427
+RKResultFailedToAddHost = (RKResultFailedToSetVCP + 1)# RKTypes.h: 428
 
-RKResultFailedToFindProductId = (RKResultFailedToAddHost + 1)# RKTypes.h: 427
+RKResultFailedToFindProductId = (RKResultFailedToAddHost + 1)# RKTypes.h: 428
 
-RKResultFailedToOpenFileForProduct = (RKResultFailedToFindProductId + 1)# RKTypes.h: 427
+RKResultFailedToOpenFileForProduct = (RKResultFailedToFindProductId + 1)# RKTypes.h: 428
 
-RKResultClientNotConnected = (RKResultFailedToOpenFileForProduct + 1)# RKTypes.h: 427
+RKResultClientNotConnected = (RKResultFailedToOpenFileForProduct + 1)# RKTypes.h: 428
 
-RKResultFileManagerInconsistentFolder = (RKResultClientNotConnected + 1)# RKTypes.h: 427
+RKResultFileManagerInconsistentFolder = (RKResultClientNotConnected + 1)# RKTypes.h: 428
 
-RKResultFailedToExpandWaveform = (RKResultFileManagerInconsistentFolder + 1)# RKTypes.h: 427
+RKResultFailedToExpandWaveform = (RKResultFileManagerInconsistentFolder + 1)# RKTypes.h: 428
 
-RKResultFailedToOpenFileForWriting = (RKResultFailedToExpandWaveform + 1)# RKTypes.h: 427
+RKResultFailedToOpenFileForWriting = (RKResultFailedToExpandWaveform + 1)# RKTypes.h: 428
 
-RKResultFailedToStandardizeProduct = (RKResultFailedToOpenFileForWriting + 1)# RKTypes.h: 427
+RKResultFailedToStandardizeProduct = (RKResultFailedToOpenFileForWriting + 1)# RKTypes.h: 428
 
-RKResultInvalidUserDeviceIndex = (RKResultFailedToStandardizeProduct + 1)# RKTypes.h: 427
+RKResultInvalidUserDeviceIndex = (RKResultFailedToStandardizeProduct + 1)# RKTypes.h: 428
 
-RKResultRadarNotLive = (RKResultInvalidUserDeviceIndex + 1)# RKTypes.h: 427
+RKResultRadarNotLive = (RKResultInvalidUserDeviceIndex + 1)# RKTypes.h: 428
 
-RKResultRawDataTypeUndefined = (RKResultRadarNotLive + 1)# RKTypes.h: 427
+RKResultRawDataTypeUndefined = (RKResultRadarNotLive + 1)# RKTypes.h: 428
 
-RKResultNothingToRead = (RKResultRawDataTypeUndefined + 1)# RKTypes.h: 427
+RKResultNothingToRead = (RKResultRawDataTypeUndefined + 1)# RKTypes.h: 428
 
-RKResultProductDescriptionNotSet = (RKResultNothingToRead + 1)# RKTypes.h: 427
+RKResultProductDescriptionNotSet = (RKResultNothingToRead + 1)# RKTypes.h: 428
 
-RKResultProductDimensionsNotSet = (RKResultProductDescriptionNotSet + 1)# RKTypes.h: 427
+RKResultProductDimensionsNotSet = (RKResultProductDescriptionNotSet + 1)# RKTypes.h: 428
 
-RKResultProductStartTimeNotSet = (RKResultProductDimensionsNotSet + 1)# RKTypes.h: 427
+RKResultProductStartTimeNotSet = (RKResultProductDimensionsNotSet + 1)# RKTypes.h: 428
 
-RKResultProductGateSizeNotSet = (RKResultProductStartTimeNotSet + 1)# RKTypes.h: 427
+RKResultProductGateSizeNotSet = (RKResultProductStartTimeNotSet + 1)# RKTypes.h: 428
 
-RKResultFilenameHasNoPrefix = (RKResultProductGateSizeNotSet + 1)# RKTypes.h: 427
+RKResultFilenameHasNoPrefix = (RKResultProductGateSizeNotSet + 1)# RKTypes.h: 428
 
-RKResultFilenameHasBadDate = (RKResultFilenameHasNoPrefix + 1)# RKTypes.h: 427
+RKResultFilenameHasBadDate = (RKResultFilenameHasNoPrefix + 1)# RKTypes.h: 428
 
-RKResultFilenameHasBadTime = (RKResultFilenameHasBadDate + 1)# RKTypes.h: 427
+RKResultFilenameHasBadTime = (RKResultFilenameHasBadDate + 1)# RKTypes.h: 428
 
-RKResultFilenameHasBadScan = (RKResultFilenameHasBadTime + 1)# RKTypes.h: 427
+RKResultFilenameHasBadScan = (RKResultFilenameHasBadTime + 1)# RKTypes.h: 428
 
-RKResultFilenameHasNoProduct = (RKResultFilenameHasBadScan + 1)# RKTypes.h: 427
+RKResultFilenameHasNoProduct = (RKResultFilenameHasBadScan + 1)# RKTypes.h: 428
 
-RKResultFailedToOpenFile = (RKResultFilenameHasNoProduct + 1)# RKTypes.h: 427
+RKResultFailedToOpenFile = (RKResultFilenameHasNoProduct + 1)# RKTypes.h: 428
 
-RKResultNoRadar = (RKResultFailedToOpenFile + 1)# RKTypes.h: 427
+RKResultNoRadar = (RKResultFailedToOpenFile + 1)# RKTypes.h: 428
 
-RKResultCount = (RKResultNoRadar + 1)# RKTypes.h: 427
+RKResultCount = (RKResultNoRadar + 1)# RKTypes.h: 428
 
-enum_RKEngineColor = c_int# RKTypes.h: 433
+enum_RKEngineColor = c_int# RKTypes.h: 434
 
-RKEngineColorCommandCenter = 14# RKTypes.h: 433
+RKEngineColorCommandCenter = 14# RKTypes.h: 434
 
-RKEngineColorRadarHubReporter = 10# RKTypes.h: 433
+RKEngineColorRadarHubReporter = 10# RKTypes.h: 434
 
-RKEngineColorPulseCompressionEngine = 7# RKTypes.h: 433
+RKEngineColorPulseCompressionEngine = 7# RKTypes.h: 434
 
-RKEngineColorPulseRingFilterEngine = 3# RKTypes.h: 433
+RKEngineColorPulseRingFilterEngine = 3# RKTypes.h: 434
 
-RKEngineColorPositionEngine = 4# RKTypes.h: 433
+RKEngineColorPositionEngine = 4# RKTypes.h: 434
 
-RKEngineColorSteerEngine = 3# RKTypes.h: 433
+RKEngineColorSteerEngine = 3# RKTypes.h: 434
 
-RKEngineColorMomentEngine = 15# RKTypes.h: 433
+RKEngineColorMomentEngine = 15# RKTypes.h: 434
 
-RKEngineColorHealthEngine = 1# RKTypes.h: 433
+RKEngineColorHealthEngine = 1# RKTypes.h: 434
 
-RKEngineColorDataRecorder = 12# RKTypes.h: 433
+RKEngineColorDataRecorder = 12# RKTypes.h: 434
 
-RKEngineColorSweepEngine = 18# RKTypes.h: 433
+RKEngineColorSweepEngine = 18# RKTypes.h: 434
 
-RKEngineColorHealthLogger = 5# RKTypes.h: 433
+RKEngineColorHealthLogger = 5# RKTypes.h: 434
 
-RKEngineColorFileManager = 2# RKTypes.h: 433
+RKEngineColorFileManager = 2# RKTypes.h: 434
 
-RKEngineColorTransceiver = 17# RKTypes.h: 433
+RKEngineColorTransceiver = 17# RKTypes.h: 434
 
-RKEngineColorPedestalRelayPedzy = 15# RKTypes.h: 433
+RKEngineColorPedestalRelayPedzy = 15# RKTypes.h: 434
 
-RKEngineColorHealthRelayTweeta = 0# RKTypes.h: 433
+RKEngineColorHealthRelayTweeta = 0# RKTypes.h: 434
 
-RKEngineColorHealthRelayNaveen = 11# RKTypes.h: 433
+RKEngineColorHealthRelayNaveen = 11# RKTypes.h: 434
 
-RKEngineColorHealthRelayUser1 = 21# RKTypes.h: 433
+RKEngineColorHealthRelayUser1 = 21# RKTypes.h: 434
 
-RKEngineColorHealthRelayUser2 = 22# RKTypes.h: 433
+RKEngineColorHealthRelayUser2 = 22# RKTypes.h: 434
 
-RKEngineColorHealthRelayUser3 = 24# RKTypes.h: 433
+RKEngineColorHealthRelayUser3 = 24# RKTypes.h: 434
 
-RKEngineColorHealthRelayUser4 = 25# RKTypes.h: 433
+RKEngineColorHealthRelayUser4 = 25# RKTypes.h: 434
 
-RKEngineColorHealthRelayUser5 = 26# RKTypes.h: 433
+RKEngineColorHealthRelayUser5 = 26# RKTypes.h: 434
 
-RKEngineColorHealthRelayUser6 = 27# RKTypes.h: 433
+RKEngineColorHealthRelayUser6 = 27# RKTypes.h: 434
 
-RKEngineColorHealthRelayUser7 = 28# RKTypes.h: 433
+RKEngineColorHealthRelayUser7 = 28# RKTypes.h: 434
 
-RKEngineColorHealthRelayUser8 = 29# RKTypes.h: 433
+RKEngineColorHealthRelayUser8 = 29# RKTypes.h: 434
 
-RKEngineColorRadarRelay = 17# RKTypes.h: 433
+RKEngineColorRadarRelay = 17# RKTypes.h: 434
 
-RKEngineColorHostMonitor = 16# RKTypes.h: 433
+RKEngineColorHostMonitor = 16# RKTypes.h: 434
 
-RKEngineColorClock = 19# RKTypes.h: 433
+RKEngineColorClock = 19# RKTypes.h: 434
 
-RKEngineColorMisc = 20# RKTypes.h: 433
+RKEngineColorMisc = 20# RKTypes.h: 434
 
-RKEngineColorEngineMonitor = 19# RKTypes.h: 433
+RKEngineColorEngineMonitor = 19# RKTypes.h: 434
 
-RKEngineColorConfig = 6# RKTypes.h: 433
+RKEngineColorConfig = 6# RKTypes.h: 434
 
-RKEngineColorFFTModule = 19# RKTypes.h: 433
+RKEngineColorFFTModule = 19# RKTypes.h: 434
 
-RKEngineColorWebSocket = 8# RKTypes.h: 433
+RKEngineColorWebSocket = 8# RKTypes.h: 434
 
-RKValueType = uint32_t# RKTypes.h: 468
+RKValueType = uint32_t# RKTypes.h: 469
 
-enum_anon_78 = c_int# RKTypes.h: 469
+enum_anon_78 = c_int# RKTypes.h: 470
 
-RKValueTypeNull = 0# RKTypes.h: 469
+RKValueTypeNull = 0# RKTypes.h: 470
 
-RKValueTypeBool = (RKValueTypeNull + 1)# RKTypes.h: 469
+RKValueTypeBool = (RKValueTypeNull + 1)# RKTypes.h: 470
 
-RKValueTypeInt = (RKValueTypeBool + 1)# RKTypes.h: 469
+RKValueTypeInt = (RKValueTypeBool + 1)# RKTypes.h: 470
 
-RKValueTypeLong = (RKValueTypeInt + 1)# RKTypes.h: 469
+RKValueTypeLong = (RKValueTypeInt + 1)# RKTypes.h: 470
 
-RKValueTypeInt8 = (RKValueTypeLong + 1)# RKTypes.h: 469
+RKValueTypeInt8 = (RKValueTypeLong + 1)# RKTypes.h: 470
 
-RKValueTypeInt16 = (RKValueTypeInt8 + 1)# RKTypes.h: 469
+RKValueTypeInt16 = (RKValueTypeInt8 + 1)# RKTypes.h: 470
 
-RKValueTypeInt32 = (RKValueTypeInt16 + 1)# RKTypes.h: 469
+RKValueTypeInt32 = (RKValueTypeInt16 + 1)# RKTypes.h: 470
 
-RKValueTypeInt64 = (RKValueTypeInt32 + 1)# RKTypes.h: 469
+RKValueTypeInt64 = (RKValueTypeInt32 + 1)# RKTypes.h: 470
 
-RKValueTypeSSize = (RKValueTypeInt64 + 1)# RKTypes.h: 469
+RKValueTypeSSize = (RKValueTypeInt64 + 1)# RKTypes.h: 470
 
-RKValueTypeUInt = (RKValueTypeSSize + 1)# RKTypes.h: 469
+RKValueTypeUInt = (RKValueTypeSSize + 1)# RKTypes.h: 470
 
-RKValueTypeULong = (RKValueTypeUInt + 1)# RKTypes.h: 469
+RKValueTypeULong = (RKValueTypeUInt + 1)# RKTypes.h: 470
 
-RKValueTypeUInt8 = (RKValueTypeULong + 1)# RKTypes.h: 469
+RKValueTypeUInt8 = (RKValueTypeULong + 1)# RKTypes.h: 470
 
-RKValueTypeUInt16 = (RKValueTypeUInt8 + 1)# RKTypes.h: 469
+RKValueTypeUInt16 = (RKValueTypeUInt8 + 1)# RKTypes.h: 470
 
-RKValueTypeUInt32 = (RKValueTypeUInt16 + 1)# RKTypes.h: 469
+RKValueTypeUInt32 = (RKValueTypeUInt16 + 1)# RKTypes.h: 470
 
-RKValueTypeUInt64 = (RKValueTypeUInt32 + 1)# RKTypes.h: 469
+RKValueTypeUInt64 = (RKValueTypeUInt32 + 1)# RKTypes.h: 470
 
-RKValueTypeIntInHex = (RKValueTypeUInt64 + 1)# RKTypes.h: 469
+RKValueTypeIntInHex = (RKValueTypeUInt64 + 1)# RKTypes.h: 470
 
-RKValueTypeLongInHex = (RKValueTypeIntInHex + 1)# RKTypes.h: 469
+RKValueTypeLongInHex = (RKValueTypeIntInHex + 1)# RKTypes.h: 470
 
-RKValueTypeInt8InHex = (RKValueTypeLongInHex + 1)# RKTypes.h: 469
+RKValueTypeInt8InHex = (RKValueTypeLongInHex + 1)# RKTypes.h: 470
 
-RKValueTypeInt16InHex = (RKValueTypeInt8InHex + 1)# RKTypes.h: 469
+RKValueTypeInt16InHex = (RKValueTypeInt8InHex + 1)# RKTypes.h: 470
 
-RKValueTypeInt32InHex = (RKValueTypeInt16InHex + 1)# RKTypes.h: 469
+RKValueTypeInt32InHex = (RKValueTypeInt16InHex + 1)# RKTypes.h: 470
 
-RKValueTypeInt64InHex = (RKValueTypeInt32InHex + 1)# RKTypes.h: 469
+RKValueTypeInt64InHex = (RKValueTypeInt32InHex + 1)# RKTypes.h: 470
 
-RKValueTypeSSizeInHex = (RKValueTypeInt64InHex + 1)# RKTypes.h: 469
+RKValueTypeSSizeInHex = (RKValueTypeInt64InHex + 1)# RKTypes.h: 470
 
-RKValueTypeUIntInHex = (RKValueTypeSSizeInHex + 1)# RKTypes.h: 469
+RKValueTypeUIntInHex = (RKValueTypeSSizeInHex + 1)# RKTypes.h: 470
 
-RKValueTypeULongInHex = (RKValueTypeUIntInHex + 1)# RKTypes.h: 469
+RKValueTypeULongInHex = (RKValueTypeUIntInHex + 1)# RKTypes.h: 470
 
-RKValueTypeUInt8InHex = (RKValueTypeULongInHex + 1)# RKTypes.h: 469
+RKValueTypeUInt8InHex = (RKValueTypeULongInHex + 1)# RKTypes.h: 470
 
-RKValueTypeUInt16InHex = (RKValueTypeUInt8InHex + 1)# RKTypes.h: 469
+RKValueTypeUInt16InHex = (RKValueTypeUInt8InHex + 1)# RKTypes.h: 470
 
-RKValueTypeUInt32InHex = (RKValueTypeUInt16InHex + 1)# RKTypes.h: 469
+RKValueTypeUInt32InHex = (RKValueTypeUInt16InHex + 1)# RKTypes.h: 470
 
-RKValueTypeUInt64InHex = (RKValueTypeUInt32InHex + 1)# RKTypes.h: 469
+RKValueTypeUInt64InHex = (RKValueTypeUInt32InHex + 1)# RKTypes.h: 470
 
-RKValueTypeSize = (RKValueTypeUInt64InHex + 1)# RKTypes.h: 469
+RKValueTypeSize = (RKValueTypeUInt64InHex + 1)# RKTypes.h: 470
 
-RKValueTypeFloat = (RKValueTypeSize + 1)# RKTypes.h: 469
+RKValueTypeFloat = (RKValueTypeSize + 1)# RKTypes.h: 470
 
-RKValueTypeDouble = (RKValueTypeFloat + 1)# RKTypes.h: 469
+RKValueTypeDouble = (RKValueTypeFloat + 1)# RKTypes.h: 470
 
-RKValueTypeString = (RKValueTypeDouble + 1)# RKTypes.h: 469
+RKValueTypeString = (RKValueTypeDouble + 1)# RKTypes.h: 470
 
-RKValueTypeNumericString = (RKValueTypeString + 1)# RKTypes.h: 469
+RKValueTypeNumericString = (RKValueTypeString + 1)# RKTypes.h: 470
 
-RKValueTypeFloatWithOneDecimals = (RKValueTypeNumericString + 1)# RKTypes.h: 469
+RKValueTypeFloatWithOneDecimals = (RKValueTypeNumericString + 1)# RKTypes.h: 470
 
-RKValueTypeFloatWithTwoDecimals = (RKValueTypeFloatWithOneDecimals + 1)# RKTypes.h: 469
+RKValueTypeFloatWithTwoDecimals = (RKValueTypeFloatWithOneDecimals + 1)# RKTypes.h: 470
 
-RKValueTypeFloatWithThreeDecimals = (RKValueTypeFloatWithTwoDecimals + 1)# RKTypes.h: 469
+RKValueTypeFloatWithThreeDecimals = (RKValueTypeFloatWithTwoDecimals + 1)# RKTypes.h: 470
 
-RKValueTypeFloatWithFourDecimals = (RKValueTypeFloatWithThreeDecimals + 1)# RKTypes.h: 469
+RKValueTypeFloatWithFourDecimals = (RKValueTypeFloatWithThreeDecimals + 1)# RKTypes.h: 470
 
-RKValueTypeFloatWithFiveDecimals = (RKValueTypeFloatWithFourDecimals + 1)# RKTypes.h: 469
+RKValueTypeFloatWithFiveDecimals = (RKValueTypeFloatWithFourDecimals + 1)# RKTypes.h: 470
 
-RKValueTypeFloatWithSixDecimals = (RKValueTypeFloatWithFiveDecimals + 1)# RKTypes.h: 469
+RKValueTypeFloatWithSixDecimals = (RKValueTypeFloatWithFiveDecimals + 1)# RKTypes.h: 470
 
-RKValueTYpeFloatMultipliedBy1k = (RKValueTypeFloatWithSixDecimals + 1)# RKTypes.h: 469
+RKValueTYpeFloatMultipliedBy1k = (RKValueTypeFloatWithSixDecimals + 1)# RKTypes.h: 470
 
-RKValueTYpeFloatMultipliedBy1M = (RKValueTYpeFloatMultipliedBy1k + 1)# RKTypes.h: 469
+RKValueTYpeFloatMultipliedBy1M = (RKValueTYpeFloatMultipliedBy1k + 1)# RKTypes.h: 470
 
-RKValueTYpeFloatDividedBy1k = (RKValueTYpeFloatMultipliedBy1M + 1)# RKTypes.h: 469
+RKValueTYpeFloatDividedBy1k = (RKValueTYpeFloatMultipliedBy1M + 1)# RKTypes.h: 470
 
-RKValueTYpeFloatDividedBy1M = (RKValueTYpeFloatDividedBy1k + 1)# RKTypes.h: 469
+RKValueTYpeFloatDividedBy1M = (RKValueTYpeFloatDividedBy1k + 1)# RKTypes.h: 470
 
-RKValueTypeDoubleWithOneDecimals = (RKValueTYpeFloatDividedBy1M + 1)# RKTypes.h: 469
+RKValueTypeDoubleWithOneDecimals = (RKValueTYpeFloatDividedBy1M + 1)# RKTypes.h: 470
 
-RKValueTypeDoubleWithTwoDecimals = (RKValueTypeDoubleWithOneDecimals + 1)# RKTypes.h: 469
+RKValueTypeDoubleWithTwoDecimals = (RKValueTypeDoubleWithOneDecimals + 1)# RKTypes.h: 470
 
-RKValueTypeDoubleWithThreeDecimals = (RKValueTypeDoubleWithTwoDecimals + 1)# RKTypes.h: 469
+RKValueTypeDoubleWithThreeDecimals = (RKValueTypeDoubleWithTwoDecimals + 1)# RKTypes.h: 470
 
-RKValueTypeDoubleWithFourDecimals = (RKValueTypeDoubleWithThreeDecimals + 1)# RKTypes.h: 469
+RKValueTypeDoubleWithFourDecimals = (RKValueTypeDoubleWithThreeDecimals + 1)# RKTypes.h: 470
 
-RKValueTypeDoubleWithFiveDecimals = (RKValueTypeDoubleWithFourDecimals + 1)# RKTypes.h: 469
+RKValueTypeDoubleWithFiveDecimals = (RKValueTypeDoubleWithFourDecimals + 1)# RKTypes.h: 470
 
-RKValueTypeDoubleWithSixDecimals = (RKValueTypeDoubleWithFiveDecimals + 1)# RKTypes.h: 469
+RKValueTypeDoubleWithSixDecimals = (RKValueTypeDoubleWithFiveDecimals + 1)# RKTypes.h: 470
 
-RKValueTYpeDoubleMultipliedBy1k = (RKValueTypeDoubleWithSixDecimals + 1)# RKTypes.h: 469
+RKValueTYpeDoubleMultipliedBy1k = (RKValueTypeDoubleWithSixDecimals + 1)# RKTypes.h: 470
 
-RKValueTYpeDoubleMultipliedBy1M = (RKValueTYpeDoubleMultipliedBy1k + 1)# RKTypes.h: 469
+RKValueTYpeDoubleMultipliedBy1M = (RKValueTYpeDoubleMultipliedBy1k + 1)# RKTypes.h: 470
 
-RKValueTYpeDoubleDividedBy1k = (RKValueTYpeDoubleMultipliedBy1M + 1)# RKTypes.h: 469
+RKValueTYpeDoubleDividedBy1k = (RKValueTYpeDoubleMultipliedBy1M + 1)# RKTypes.h: 470
 
-RKValueTYpeDoubleDividedBy1M = (RKValueTYpeDoubleDividedBy1k + 1)# RKTypes.h: 469
+RKValueTYpeDoubleDividedBy1M = (RKValueTYpeDoubleDividedBy1k + 1)# RKTypes.h: 470
 
-RKValueTypeProductId = RKValueTypeInt8# RKTypes.h: 469
+RKValueTypeProductId = RKValueTypeInt8# RKTypes.h: 470
 
-RKValueTypeIdentifier = RKValueTypeUInt64# RKTypes.h: 469
+RKValueTypeIdentifier = RKValueTypeUInt64# RKTypes.h: 470
 
-RKValueTypeDictionary = (RKValueTypeIdentifier + 1)# RKTypes.h: 469
+RKValueTypeDictionary = (RKValueTypeIdentifier + 1)# RKTypes.h: 470
 
-RKValueTypeArray = (RKValueTypeDictionary + 1)# RKTypes.h: 469
+RKValueTypeArray = (RKValueTypeDictionary + 1)# RKTypes.h: 470
 
-RKValueTypeVariable = (RKValueTypeArray + 1)# RKTypes.h: 469
+RKValueTypeVariable = (RKValueTypeArray + 1)# RKTypes.h: 470
 
-RKPositionFlag = uint32_t# RKTypes.h: 530
+RKPositionFlag = uint32_t# RKTypes.h: 531
 
-enum_anon_79 = c_int# RKTypes.h: 531
+enum_anon_79 = c_int# RKTypes.h: 532
 
-RKPositionFlagVacant = 0# RKTypes.h: 531
+RKPositionFlagVacant = 0# RKTypes.h: 532
 
-RKPositionFlagAzimuthEnabled = 1# RKTypes.h: 531
+RKPositionFlagAzimuthEnabled = 1# RKTypes.h: 532
 
-RKPositionFlagAzimuthSafety = (1 << 1)# RKTypes.h: 531
+RKPositionFlagAzimuthSafety = (1 << 1)# RKTypes.h: 532
 
-RKPositionFlagAzimuthError = (1 << 2)# RKTypes.h: 531
+RKPositionFlagAzimuthError = (1 << 2)# RKTypes.h: 532
 
-RKPositionFlagAzimuthSweep = (1 << 8)# RKTypes.h: 531
+RKPositionFlagAzimuthSweep = (1 << 8)# RKTypes.h: 532
 
-RKPositionFlagAzimuthPoint = (1 << 9)# RKTypes.h: 531
+RKPositionFlagAzimuthPoint = (1 << 9)# RKTypes.h: 532
 
-RKPositionFlagAzimuthComplete = (1 << 10)# RKTypes.h: 531
+RKPositionFlagAzimuthComplete = (1 << 10)# RKTypes.h: 532
 
-RKPositionFlagElevationEnabled = (1 << 16)# RKTypes.h: 531
+RKPositionFlagElevationEnabled = (1 << 16)# RKTypes.h: 532
 
-RKPositionFlagElevationSafety = (1 << 17)# RKTypes.h: 531
+RKPositionFlagElevationSafety = (1 << 17)# RKTypes.h: 532
 
-RKPositionFlagElevationError = (1 << 18)# RKTypes.h: 531
+RKPositionFlagElevationError = (1 << 18)# RKTypes.h: 532
 
-RKPositionFlagElevationSweep = (1 << 24)# RKTypes.h: 531
+RKPositionFlagElevationSweep = (1 << 24)# RKTypes.h: 532
 
-RKPositionFlagElevationPoint = (1 << 25)# RKTypes.h: 531
+RKPositionFlagElevationPoint = (1 << 25)# RKTypes.h: 532
 
-RKPositionFlagElevationComplete = (1 << 26)# RKTypes.h: 531
+RKPositionFlagElevationComplete = (1 << 26)# RKTypes.h: 532
 
-RKPositionFlagHardwareMask = 0x0FFFFFFF# RKTypes.h: 531
+RKPositionFlagHardwareMask = 0x0FFFFFFF# RKTypes.h: 532
 
-RKPositionFlagScanActive = (1 << 28)# RKTypes.h: 531
+RKPositionFlagScanActive = (1 << 28)# RKTypes.h: 532
 
-RKPositionFlagVCPActive = (1 << 29)# RKTypes.h: 531
+RKPositionFlagVCPActive = (1 << 29)# RKTypes.h: 532
 
-RKPositionFlagUsed = (1 << 30)# RKTypes.h: 531
+RKPositionFlagUsed = (1 << 30)# RKTypes.h: 532
 
-RKPositionFlagReady = (1 << 31)# RKTypes.h: 531
+RKPositionFlagReady = (1 << 31)# RKTypes.h: 532
 
-RKPositionFlagAzimuthModeMask = (RKPositionFlagAzimuthSweep | RKPositionFlagAzimuthPoint)# RKTypes.h: 531
+RKPositionFlagAzimuthModeMask = (RKPositionFlagAzimuthSweep | RKPositionFlagAzimuthPoint)# RKTypes.h: 532
 
-RKPositionFlagElevationModeMask = (RKPositionFlagElevationSweep | RKPositionFlagElevationPoint)# RKTypes.h: 531
+RKPositionFlagElevationModeMask = (RKPositionFlagElevationSweep | RKPositionFlagElevationPoint)# RKTypes.h: 532
 
-RKPositionFlagScanModeMask = (RKPositionFlagAzimuthModeMask | RKPositionFlagElevationModeMask)# RKTypes.h: 531
+RKPositionFlagScanModeMask = (RKPositionFlagAzimuthModeMask | RKPositionFlagElevationModeMask)# RKTypes.h: 532
 
-RKSignalLocale = uint8_t# RKTypes.h: 555
+RKSignalLocale = uint8_t# RKTypes.h: 556
 
-enum_anon_80 = c_int# RKTypes.h: 556
+enum_anon_80 = c_int# RKTypes.h: 557
 
-RKSignalLocaleNormal = 0# RKTypes.h: 556
+RKSignalLocaleNormal = 0# RKTypes.h: 557
 
-RKSignalLocaleFirstNyquist = (RKSignalLocaleNormal + 1)# RKTypes.h: 556
+RKSignalLocaleFirstNyquist = (RKSignalLocaleNormal + 1)# RKTypes.h: 557
 
-RKHeadingType = uint32_t# RKTypes.h: 561
+RKHeadingType = uint32_t# RKTypes.h: 562
 
-enum_anon_81 = c_int# RKTypes.h: 562
+enum_anon_81 = c_int# RKTypes.h: 563
 
-RKHeadingTypeNormal = 0# RKTypes.h: 562
+RKHeadingTypeNormal = 0# RKTypes.h: 563
 
-RKHeadingTypeAdd90 = (RKHeadingTypeNormal + 1)# RKTypes.h: 562
+RKHeadingTypeAdd90 = (RKHeadingTypeNormal + 1)# RKTypes.h: 563
 
-RKHeadingTypeAdd180 = (RKHeadingTypeAdd90 + 1)# RKTypes.h: 562
+RKHeadingTypeAdd180 = (RKHeadingTypeAdd90 + 1)# RKTypes.h: 563
 
-RKHeadingTypeAdd270 = (RKHeadingTypeAdd180 + 1)# RKTypes.h: 562
+RKHeadingTypeAdd270 = (RKHeadingTypeAdd180 + 1)# RKTypes.h: 563
 
-RKStatusFlag = uint32_t# RKTypes.h: 569
+RKStatusFlag = uint32_t# RKTypes.h: 570
 
-enum_anon_82 = c_int# RKTypes.h: 570
+enum_anon_82 = c_int# RKTypes.h: 571
 
-RKStatusFlagVacant = 0# RKTypes.h: 570
+RKStatusFlagVacant = 0# RKTypes.h: 571
 
-RKStatusFlagReady = 1# RKTypes.h: 570
+RKStatusFlagReady = 1# RKTypes.h: 571
 
-RKHealthFlag = uint32_t# RKTypes.h: 575
+RKHealthFlag = uint32_t# RKTypes.h: 576
 
-enum_anon_83 = c_int# RKTypes.h: 576
+enum_anon_83 = c_int# RKTypes.h: 577
 
-RKHealthFlagVacant = 0# RKTypes.h: 576
+RKHealthFlagVacant = 0# RKTypes.h: 577
 
-RKHealthFlagReady = 1# RKTypes.h: 576
+RKHealthFlagReady = 1# RKTypes.h: 577
 
-RKHealthFlagUsed = (1 << 1)# RKTypes.h: 576
+RKHealthFlagUsed = (1 << 1)# RKTypes.h: 577
 
-RKMarker = uint32_t# RKTypes.h: 582
+RKMarker = uint32_t# RKTypes.h: 583
 
-enum_anon_84 = c_int# RKTypes.h: 583
+enum_anon_84 = c_int# RKTypes.h: 584
 
-RKMarkerNull = 0# RKTypes.h: 583
+RKMarkerNull = 0# RKTypes.h: 584
 
-RKMarkerSweepMiddle = 1# RKTypes.h: 583
+RKMarkerSweepMiddle = 1# RKTypes.h: 584
 
-RKMarkerSweepBegin = (1 << 1)# RKTypes.h: 583
+RKMarkerSweepBegin = (1 << 1)# RKTypes.h: 584
 
-RKMarkerSweepEnd = (1 << 2)# RKTypes.h: 583
+RKMarkerSweepEnd = (1 << 2)# RKTypes.h: 584
 
-RKMarkerSweepStateMask = 0x07# RKTypes.h: 583
+RKMarkerSweepStateMask = 0x07# RKTypes.h: 584
 
-RKMarkerVolumeBegin = (1 << 3)# RKTypes.h: 583
+RKMarkerVolumeBegin = (1 << 3)# RKTypes.h: 584
 
-RKMarkerVolumeEnd = (1 << 4)# RKTypes.h: 583
+RKMarkerVolumeEnd = (1 << 4)# RKTypes.h: 584
 
-RKMarkerScanTypeMask = 0x60# RKTypes.h: 583
+RKMarkerScanTypeMask = 0x60# RKTypes.h: 584
 
-RKMarkerScanTypeUnknown = (0 << 5)# RKTypes.h: 583
+RKMarkerScanTypeUnknown = (0 << 5)# RKTypes.h: 584
 
-RKMarkerScanTypePPI = (1 << 5)# RKTypes.h: 583
+RKMarkerScanTypePPI = (1 << 5)# RKTypes.h: 584
 
-RKMarkerScanTypeRHI = (2 << 5)# RKTypes.h: 583
+RKMarkerScanTypeRHI = (2 << 5)# RKTypes.h: 584
 
-RKMarkerScanTytpePoint = (3 << 5)# RKTypes.h: 583
+RKMarkerScanTytpePoint = (3 << 5)# RKTypes.h: 584
 
-RKMarkerMemoryManagement = (1 << 7)# RKTypes.h: 583
+RKMarkerMemoryManagement = (1 << 7)# RKTypes.h: 584
 
-RKPulseStatus = uint32_t# RKTypes.h: 614
+RKPulseStatus = uint32_t# RKTypes.h: 615
 
-enum_anon_85 = c_int# RKTypes.h: 615
+enum_anon_85 = c_int# RKTypes.h: 616
 
-RKPulseStatusNull = 0# RKTypes.h: 615
+RKPulseStatusNull = 0# RKTypes.h: 616
 
-RKPulseStatusVacant = 0# RKTypes.h: 615
+RKPulseStatusVacant = 0# RKTypes.h: 616
 
-RKPulseStatusHasIQData = 1# RKTypes.h: 615
+RKPulseStatusHasIQData = 1# RKTypes.h: 616
 
-RKPulseStatusHasPosition = (1 << 1)# RKTypes.h: 615
+RKPulseStatusHasPosition = (1 << 1)# RKTypes.h: 616
 
-RKPulseStatusHasConfigIndex = RKPulseStatusHasPosition# RKTypes.h: 615
+RKPulseStatusHasConfigIndex = RKPulseStatusHasPosition# RKTypes.h: 616
 
-RKPulseStatusInspected = (1 << 2)# RKTypes.h: 615
+RKPulseStatusInspected = (1 << 2)# RKTypes.h: 616
 
-RKPulseStatusCompressed = (1 << 3)# RKTypes.h: 615
+RKPulseStatusCompressed = (1 << 3)# RKTypes.h: 616
 
-RKPulseStatusSkipped = (1 << 4)# RKTypes.h: 615
+RKPulseStatusSkipped = (1 << 4)# RKTypes.h: 616
 
-RKPulseStatusDownSampled = (1 << 5)# RKTypes.h: 615
+RKPulseStatusDownSampled = (1 << 5)# RKTypes.h: 616
 
-RKPulseStatusProcessed = (1 << 6)# RKTypes.h: 615
+RKPulseStatusProcessed = (1 << 6)# RKTypes.h: 616
 
-RKPulseStatusRingInspected = (1 << 7)# RKTypes.h: 615
+RKPulseStatusRingInspected = (1 << 7)# RKTypes.h: 616
 
-RKPulseStatusRingFiltered = (1 << 8)# RKTypes.h: 615
+RKPulseStatusRingFiltered = (1 << 8)# RKTypes.h: 616
 
-RKPulseStatusRingSkipped = (1 << 9)# RKTypes.h: 615
+RKPulseStatusRingSkipped = (1 << 9)# RKTypes.h: 616
 
-RKPulseStatusRingProcessed = (1 << 10)# RKTypes.h: 615
+RKPulseStatusRingProcessed = (1 << 10)# RKTypes.h: 616
 
-RKPulseStatusReadyForMomentEngine = (((((RKPulseStatusRingProcessed | RKPulseStatusRingInspected) | RKPulseStatusDownSampled) | RKPulseStatusProcessed) | RKPulseStatusHasPosition) | RKPulseStatusHasIQData)# RKTypes.h: 615
+RKPulseStatusReadyForMomentEngine = (((((RKPulseStatusRingProcessed | RKPulseStatusRingInspected) | RKPulseStatusDownSampled) | RKPulseStatusProcessed) | RKPulseStatusHasPosition) | RKPulseStatusHasIQData)# RKTypes.h: 616
 
-RKPulseStatusCompleteForMoments = ((RKPulseStatusReadyForMomentEngine | RKPulseStatusDownSampled) | RKPulseStatusCompressed)# RKTypes.h: 615
+RKPulseStatusCompleteForMoments = ((RKPulseStatusReadyForMomentEngine | RKPulseStatusDownSampled) | RKPulseStatusCompressed)# RKTypes.h: 616
 
-RKPulseStatusUsedForMoments = (1 << 11)# RKTypes.h: 615
+RKPulseStatusUsedForMoments = (1 << 11)# RKTypes.h: 616
 
-RKPulseStatusProcessMask = (((((((((RKPulseStatusInspected | RKPulseStatusCompressed) | RKPulseStatusSkipped) | RKPulseStatusDownSampled) | RKPulseStatusProcessed) | RKPulseStatusRingInspected) | RKPulseStatusRingFiltered) | RKPulseStatusRingSkipped) | RKPulseStatusRingProcessed) | RKPulseStatusUsedForMoments)# RKTypes.h: 615
+RKPulseStatusProcessMask = (((((((((RKPulseStatusInspected | RKPulseStatusCompressed) | RKPulseStatusSkipped) | RKPulseStatusDownSampled) | RKPulseStatusProcessed) | RKPulseStatusRingInspected) | RKPulseStatusRingFiltered) | RKPulseStatusRingSkipped) | RKPulseStatusRingProcessed) | RKPulseStatusUsedForMoments)# RKTypes.h: 616
 
-RKPulseStatusRecorded = (1 << 12)# RKTypes.h: 615
+RKPulseStatusRecorded = (1 << 12)# RKTypes.h: 616
 
-RKPulseStatusStreamed = (1 << 13)# RKTypes.h: 615
+RKPulseStatusStreamed = (1 << 13)# RKTypes.h: 616
 
-RKPulseStatusConsumed = (1 << 14)# RKTypes.h: 615
+RKPulseStatusConsumed = (1 << 14)# RKTypes.h: 616
 
-RKRayStatus = uint32_t# RKTypes.h: 655
+RKRayStatus = uint32_t# RKTypes.h: 656
 
-enum_anon_86 = c_int# RKTypes.h: 656
+enum_anon_86 = c_int# RKTypes.h: 657
 
-RKRayStatusVacant = 0# RKTypes.h: 656
+RKRayStatusVacant = 0# RKTypes.h: 657
 
-RKRayStatusProcessing = 1# RKTypes.h: 656
+RKRayStatusProcessing = 1# RKTypes.h: 657
 
-RKRayStatusProcessed = (1 << 1)# RKTypes.h: 656
+RKRayStatusProcessed = (1 << 1)# RKTypes.h: 657
 
-RKRayStatusSkipped = (1 << 2)# RKTypes.h: 656
+RKRayStatusSkipped = (1 << 2)# RKTypes.h: 657
 
-RKRayStatusReady = (1 << 3)# RKTypes.h: 656
+RKRayStatusReady = (1 << 3)# RKTypes.h: 657
 
-RKRayStatusStreamed = (1 << 4)# RKTypes.h: 656
+RKRayStatusStreamed = (1 << 4)# RKTypes.h: 657
 
-RKRayStatusConsumed = (1 << 5)# RKTypes.h: 656
+RKRayStatusConsumed = (1 << 5)# RKTypes.h: 657
 
-RKRayStatusOverviewed = (1 << 6)# RKTypes.h: 656
+RKRayStatusOverviewed = (1 << 6)# RKTypes.h: 657
 
-RKInitFlag = uint32_t# RKTypes.h: 667
+RKInitFlag = uint32_t# RKTypes.h: 668
 
-enum_anon_87 = c_int# RKTypes.h: 668
+enum_anon_87 = c_int# RKTypes.h: 669
 
-RKInitFlagNone = 0# RKTypes.h: 668
+RKInitFlagNone = 0# RKTypes.h: 669
 
-RKInitFlagVerbose = 0x00000001# RKTypes.h: 668
+RKInitFlagVerbose = 0x00000001# RKTypes.h: 669
 
-RKInitFlagVeryVerbose = 0x00000002# RKTypes.h: 668
+RKInitFlagVeryVerbose = 0x00000002# RKTypes.h: 669
 
-RKInitFlagVeryVeryVerbose = 0x00000004# RKTypes.h: 668
+RKInitFlagVeryVeryVerbose = 0x00000004# RKTypes.h: 669
 
-RKInitFlagShowClockOffset = 0x00000008# RKTypes.h: 668
+RKInitFlagShowClockOffset = 0x00000008# RKTypes.h: 669
 
-RKInitFlagManuallyAssignCPU = 0x00000010# RKTypes.h: 668
+RKInitFlagManuallyAssignCPU = 0x00000010# RKTypes.h: 669
 
-RKInitFlagIgnoreGPS = 0x00000020# RKTypes.h: 668
+RKInitFlagIgnoreGPS = 0x00000020# RKTypes.h: 669
 
-RKInitFlagIgnoreHeading = 0x00000040# RKTypes.h: 668
+RKInitFlagIgnoreHeading = 0x00000040# RKTypes.h: 669
 
-RKInitFlagReserved4 = 0x00000080# RKTypes.h: 668
+RKInitFlagReserved4 = 0x00000080# RKTypes.h: 669
 
-RKInitFlagAllocStatusBuffer = 0x00000100# RKTypes.h: 668
+RKInitFlagAllocStatusBuffer = 0x00000100# RKTypes.h: 669
 
-RKInitFlagAllocConfigBuffer = 0x00000200# RKTypes.h: 668
+RKInitFlagAllocConfigBuffer = 0x00000200# RKTypes.h: 669
 
-RKInitFlagAllocRawIQBuffer = 0x00000400# RKTypes.h: 668
+RKInitFlagAllocRawIQBuffer = 0x00000400# RKTypes.h: 669
 
-RKInitFlagAllocPositionBuffer = 0x00000800# RKTypes.h: 668
+RKInitFlagAllocPositionBuffer = 0x00000800# RKTypes.h: 669
 
-RKInitFlagAllocMomentBuffer = 0x00001000# RKTypes.h: 668
+RKInitFlagAllocMomentBuffer = 0x00001000# RKTypes.h: 669
 
-RKInitFlagAllocHealthBuffer = 0x00002000# RKTypes.h: 668
+RKInitFlagAllocHealthBuffer = 0x00002000# RKTypes.h: 669
 
-RKInitFlagAllocHealthNodes = 0x00004000# RKTypes.h: 668
+RKInitFlagAllocHealthNodes = 0x00004000# RKTypes.h: 669
 
-RKInitFlagReserved1 = 0x00008000# RKTypes.h: 668
+RKInitFlagReserved1 = 0x00008000# RKTypes.h: 669
 
-RKInitFlagPulsePositionCombiner = 0x00010000# RKTypes.h: 668
+RKInitFlagPulsePositionCombiner = 0x00010000# RKTypes.h: 669
 
-RKInitFlagPositionSteerEngine = 0x00020000# RKTypes.h: 668
+RKInitFlagPositionSteerEngine = 0x00020000# RKTypes.h: 669
 
-RKInitFlagSignalProcessor = 0x00040000# RKTypes.h: 668
+RKInitFlagSignalProcessor = 0x00040000# RKTypes.h: 669
 
-RKInitFlagStartPulseEngine = 0x00100000# RKTypes.h: 668
+RKInitFlagStartPulseEngine = 0x00100000# RKTypes.h: 669
 
-RKInitFlagStartRingFilterEngine = 0x00200000# RKTypes.h: 668
+RKInitFlagStartRingFilterEngine = 0x00200000# RKTypes.h: 669
 
-RKInitFlagStartMomentEngine = 0x00400000# RKTypes.h: 668
+RKInitFlagStartMomentEngine = 0x00400000# RKTypes.h: 669
 
-RKInitFlagStartRawDataRecorder = 0x00800000# RKTypes.h: 668
+RKInitFlagStartRawDataRecorder = 0x00800000# RKTypes.h: 669
 
-RKInitFlagRelay = 0x00007703# RKTypes.h: 668
+RKInitFlagRelay = 0x00007703# RKTypes.h: 669
 
-RKInitFlagIQPlayback = 0x00047701# RKTypes.h: 668
+RKInitFlagIQPlayback = 0x00047701# RKTypes.h: 669
 
-RKInitFlagAllocEverything = 0x00077F01# RKTypes.h: 668
+RKInitFlagAllocEverything = 0x00077F01# RKTypes.h: 669
 
-RKInitFlagAllocEverythingQuiet = 0x00077F00# RKTypes.h: 668
+RKInitFlagAllocEverythingQuiet = 0x00077F00# RKTypes.h: 669
 
-RKInitFlagAllocStartEverything = 0x00F77F01# RKTypes.h: 668
+RKInitFlagAllocStartEverything = 0x00F77F01# RKTypes.h: 669
 
-RKInitFlagAllocStartEverythingQuiet = 0x00F77F00# RKTypes.h: 668
+RKInitFlagAllocStartEverythingQuiet = 0x00F77F00# RKTypes.h: 669
 
-RKMomentList = uint32_t# RKTypes.h: 703
+RKMomentList = uint32_t# RKTypes.h: 704
 
-enum_anon_88 = c_int# RKTypes.h: 704
+enum_anon_88 = c_int# RKTypes.h: 705
 
-RKMomentListNull = 0# RKTypes.h: 704
+RKMomentListNull = 0# RKTypes.h: 705
 
-RKMomentListHm = 1# RKTypes.h: 704
+RKMomentListHm = 1# RKTypes.h: 705
 
-RKMomentListHmi = 1# RKTypes.h: 704
+RKMomentListHmi = 1# RKTypes.h: 705
 
-RKMomentListHmq = (1 << 1)# RKTypes.h: 704
+RKMomentListHmq = (1 << 1)# RKTypes.h: 705
 
-RKMomentListHR0 = (1 << 2)# RKTypes.h: 704
+RKMomentListHR0 = (1 << 2)# RKTypes.h: 705
 
-RKMomentListHR1 = (1 << 3)# RKTypes.h: 704
+RKMomentListHR1 = (1 << 3)# RKTypes.h: 705
 
-RKMomentListHR1i = (1 << 3)# RKTypes.h: 704
+RKMomentListHR1i = (1 << 3)# RKTypes.h: 705
 
-RKMomentListHR1q = (1 << 4)# RKTypes.h: 704
+RKMomentListHR1q = (1 << 4)# RKTypes.h: 705
 
-RKMomentListHR2 = (1 << 5)# RKTypes.h: 704
+RKMomentListHR2 = (1 << 5)# RKTypes.h: 705
 
-RKMomentListHR3 = (1 << 6)# RKTypes.h: 704
+RKMomentListHR3 = (1 << 6)# RKTypes.h: 705
 
-RKMomentListHR4 = (1 << 7)# RKTypes.h: 704
+RKMomentListHR4 = (1 << 7)# RKTypes.h: 705
 
-RKMomentListVm = (1 << 8)# RKTypes.h: 704
+RKMomentListVm = (1 << 8)# RKTypes.h: 705
 
-RKMomentListVmi = (1 << 8)# RKTypes.h: 704
+RKMomentListVmi = (1 << 8)# RKTypes.h: 705
 
-RKMomentListVmq = (1 << 9)# RKTypes.h: 704
+RKMomentListVmq = (1 << 9)# RKTypes.h: 705
 
-RKMomentListVR0 = (1 << 10)# RKTypes.h: 704
+RKMomentListVR0 = (1 << 10)# RKTypes.h: 705
 
-RKMomentListVR1 = (1 << 11)# RKTypes.h: 704
+RKMomentListVR1 = (1 << 11)# RKTypes.h: 705
 
-RKMomentListVR1i = (1 << 11)# RKTypes.h: 704
+RKMomentListVR1i = (1 << 11)# RKTypes.h: 705
 
-RKMomentListVR1q = (1 << 12)# RKTypes.h: 704
+RKMomentListVR1q = (1 << 12)# RKTypes.h: 705
 
-RKMomentListVR2 = (1 << 13)# RKTypes.h: 704
+RKMomentListVR2 = (1 << 13)# RKTypes.h: 705
 
-RKMomentListVR3 = (1 << 14)# RKTypes.h: 704
+RKMomentListVR3 = (1 << 14)# RKTypes.h: 705
 
-RKMomentListVR4 = (1 << 15)# RKTypes.h: 704
+RKMomentListVR4 = (1 << 15)# RKTypes.h: 705
 
-RKMomentListC0 = (1 << 16)# RKTypes.h: 704
+RKMomentListC0 = (1 << 16)# RKTypes.h: 705
 
-RKMomentListC0i = (1 << 16)# RKTypes.h: 704
+RKMomentListC0i = (1 << 16)# RKTypes.h: 705
 
-RKMomentListC0q = (1 << 17)# RKTypes.h: 704
+RKMomentListC0q = (1 << 17)# RKTypes.h: 705
 
-RKMomentListCn1 = (1 << 18)# RKTypes.h: 704
+RKMomentListCn1 = (1 << 18)# RKTypes.h: 705
 
-RKMomentListCp1 = (1 << 19)# RKTypes.h: 704
+RKMomentListCp1 = (1 << 19)# RKTypes.h: 705
 
-RKMomentListCn2 = (1 << 20)# RKTypes.h: 704
+RKMomentListCn2 = (1 << 20)# RKTypes.h: 705
 
-RKMomentListCp2 = (1 << 21)# RKTypes.h: 704
+RKMomentListCp2 = (1 << 21)# RKTypes.h: 705
 
-RKMomentListCn3 = (1 << 22)# RKTypes.h: 704
+RKMomentListCn3 = (1 << 22)# RKTypes.h: 705
 
-RKMomentListCp3 = (1 << 23)# RKTypes.h: 704
+RKMomentListCp3 = (1 << 23)# RKTypes.h: 705
 
-RKMomentListCn4 = (1 << 24)# RKTypes.h: 704
+RKMomentListCn4 = (1 << 24)# RKTypes.h: 705
 
-RKMomentListCp4 = (1 << 25)# RKTypes.h: 704
+RKMomentListCp4 = (1 << 25)# RKTypes.h: 705
 
-RKMomentListCa0 = (1 << 26)# RKTypes.h: 704
+RKMomentListCa0 = (1 << 26)# RKTypes.h: 705
 
-RKMomentListCb0 = (1 << 27)# RKTypes.h: 704
+RKMomentListCb0 = (1 << 27)# RKTypes.h: 705
 
-RKMomentListChcvx0 = (1 << 28)# RKTypes.h: 704
+RKMomentListChcvx0 = (1 << 28)# RKTypes.h: 705
 
-RKMomentListCvchx0 = (1 << 29)# RKTypes.h: 704
+RKMomentListCvchx0 = (1 << 29)# RKTypes.h: 705
 
-RKMomentIndex = uint8_t# RKTypes.h: 743
+RKMomentIndex = uint8_t# RKTypes.h: 744
 
-enum_anon_89 = c_int# RKTypes.h: 744
+enum_anon_89 = c_int# RKTypes.h: 745
 
-RKMomentIndexHmi = 0# RKTypes.h: 744
+RKMomentIndexHmi = 0# RKTypes.h: 745
 
-RKMomentIndexHmq = (RKMomentIndexHmi + 1)# RKTypes.h: 744
+RKMomentIndexHmq = (RKMomentIndexHmi + 1)# RKTypes.h: 745
 
-RKMomentIndexHR0 = (RKMomentIndexHmq + 1)# RKTypes.h: 744
+RKMomentIndexHR0 = (RKMomentIndexHmq + 1)# RKTypes.h: 745
 
-RKMomentIndexHR1i = (RKMomentIndexHR0 + 1)# RKTypes.h: 744
+RKMomentIndexHR1i = (RKMomentIndexHR0 + 1)# RKTypes.h: 745
 
-RKMomentIndexHR1q = (RKMomentIndexHR1i + 1)# RKTypes.h: 744
+RKMomentIndexHR1q = (RKMomentIndexHR1i + 1)# RKTypes.h: 745
 
-RKMomentIndexHR2 = (RKMomentIndexHR1q + 1)# RKTypes.h: 744
+RKMomentIndexHR2 = (RKMomentIndexHR1q + 1)# RKTypes.h: 745
 
-RKMomentIndexHR3 = (RKMomentIndexHR2 + 1)# RKTypes.h: 744
+RKMomentIndexHR3 = (RKMomentIndexHR2 + 1)# RKTypes.h: 745
 
-RKMomentIndexHR4 = (RKMomentIndexHR3 + 1)# RKTypes.h: 744
+RKMomentIndexHR4 = (RKMomentIndexHR3 + 1)# RKTypes.h: 745
 
-RKMomentIndexVmi = (RKMomentIndexHR4 + 1)# RKTypes.h: 744
+RKMomentIndexVmi = (RKMomentIndexHR4 + 1)# RKTypes.h: 745
 
-RKMomentIndexVmq = (RKMomentIndexVmi + 1)# RKTypes.h: 744
+RKMomentIndexVmq = (RKMomentIndexVmi + 1)# RKTypes.h: 745
 
-RKMomentIndexVR0 = (RKMomentIndexVmq + 1)# RKTypes.h: 744
+RKMomentIndexVR0 = (RKMomentIndexVmq + 1)# RKTypes.h: 745
 
-RKMomentIndexVR1i = (RKMomentIndexVR0 + 1)# RKTypes.h: 744
+RKMomentIndexVR1i = (RKMomentIndexVR0 + 1)# RKTypes.h: 745
 
-RKMomentIndexVR1q = (RKMomentIndexVR1i + 1)# RKTypes.h: 744
+RKMomentIndexVR1q = (RKMomentIndexVR1i + 1)# RKTypes.h: 745
 
-RKMomentIndexVR2 = (RKMomentIndexVR1q + 1)# RKTypes.h: 744
+RKMomentIndexVR2 = (RKMomentIndexVR1q + 1)# RKTypes.h: 745
 
-RKMomentIndexVR3 = (RKMomentIndexVR2 + 1)# RKTypes.h: 744
+RKMomentIndexVR3 = (RKMomentIndexVR2 + 1)# RKTypes.h: 745
 
-RKMomentIndexVR4 = (RKMomentIndexVR3 + 1)# RKTypes.h: 744
+RKMomentIndexVR4 = (RKMomentIndexVR3 + 1)# RKTypes.h: 745
 
-RKmomentIndexC0i = (RKMomentIndexVR4 + 1)# RKTypes.h: 744
+RKmomentIndexC0i = (RKMomentIndexVR4 + 1)# RKTypes.h: 745
 
-RKmomentIndexC0q = (RKmomentIndexC0i + 1)# RKTypes.h: 744
+RKmomentIndexC0q = (RKmomentIndexC0i + 1)# RKTypes.h: 745
 
-RKmomentIndexCn1 = (RKmomentIndexC0q + 1)# RKTypes.h: 744
+RKmomentIndexCn1 = (RKmomentIndexC0q + 1)# RKTypes.h: 745
 
-RKmomentIndexCp1 = (RKmomentIndexCn1 + 1)# RKTypes.h: 744
+RKmomentIndexCp1 = (RKmomentIndexCn1 + 1)# RKTypes.h: 745
 
-RKmomentIndexCn2 = (RKmomentIndexCp1 + 1)# RKTypes.h: 744
+RKmomentIndexCn2 = (RKmomentIndexCp1 + 1)# RKTypes.h: 745
 
-RKmomentIndexCp2 = (RKmomentIndexCn2 + 1)# RKTypes.h: 744
+RKmomentIndexCp2 = (RKmomentIndexCn2 + 1)# RKTypes.h: 745
 
-RKmomentIndexCn3 = (RKmomentIndexCp2 + 1)# RKTypes.h: 744
+RKmomentIndexCn3 = (RKmomentIndexCp2 + 1)# RKTypes.h: 745
 
-RKmomentIndexCp3 = (RKmomentIndexCn3 + 1)# RKTypes.h: 744
+RKmomentIndexCp3 = (RKmomentIndexCn3 + 1)# RKTypes.h: 745
 
-RKmomentIndexCn4 = (RKmomentIndexCp3 + 1)# RKTypes.h: 744
+RKmomentIndexCn4 = (RKmomentIndexCp3 + 1)# RKTypes.h: 745
 
-RKmomentIndexCp4 = (RKmomentIndexCn4 + 1)# RKTypes.h: 744
+RKmomentIndexCp4 = (RKmomentIndexCn4 + 1)# RKTypes.h: 745
 
-RKMomentIndexCount = (RKmomentIndexCp4 + 1)# RKTypes.h: 744
+RKMomentIndexCount = (RKmomentIndexCp4 + 1)# RKTypes.h: 745
 
-RKProductList = uint32_t# RKTypes.h: 776
+RKProductList = uint32_t# RKTypes.h: 777
 
-enum_anon_90 = c_int# RKTypes.h: 777
+enum_anon_90 = c_int# RKTypes.h: 778
 
-RKProductListNone = 0# RKTypes.h: 777
+RKProductListNone = 0# RKTypes.h: 778
 
-RKProductListUInt8Z = 1# RKTypes.h: 777
+RKProductListUInt8Z = 1# RKTypes.h: 778
 
-RKProductListUInt8V = (1 << 1)# RKTypes.h: 777
+RKProductListUInt8V = (1 << 1)# RKTypes.h: 778
 
-RKProductListUInt8W = (1 << 2)# RKTypes.h: 777
+RKProductListUInt8W = (1 << 2)# RKTypes.h: 778
 
-RKProductListUInt8D = (1 << 3)# RKTypes.h: 777
+RKProductListUInt8D = (1 << 3)# RKTypes.h: 778
 
-RKProductListUInt8P = (1 << 4)# RKTypes.h: 777
+RKProductListUInt8P = (1 << 4)# RKTypes.h: 778
 
-RKProductListUInt8R = (1 << 5)# RKTypes.h: 777
+RKProductListUInt8R = (1 << 5)# RKTypes.h: 778
 
-RKProductListUInt8K = (1 << 6)# RKTypes.h: 777
+RKProductListUInt8K = (1 << 6)# RKTypes.h: 778
 
-RKProductListUInt8Sh = (1 << 7)# RKTypes.h: 777
+RKProductListUInt8Sh = (1 << 7)# RKTypes.h: 778
 
-RKProductListUInt8Sv = (1 << 8)# RKTypes.h: 777
+RKProductListUInt8Sv = (1 << 8)# RKTypes.h: 778
 
-RKProductListUInt8Q = (1 << 9)# RKTypes.h: 777
+RKProductListUInt8Q = (1 << 9)# RKTypes.h: 778
 
-RKProductListUInt8U6 = (1 << 10)# RKTypes.h: 777
+RKProductListUInt8U6 = (1 << 10)# RKTypes.h: 778
 
-RKProductListUInt8U5 = (1 << 11)# RKTypes.h: 777
+RKProductListUInt8U5 = (1 << 11)# RKTypes.h: 778
 
-RKProductListUInt8U4 = (1 << 12)# RKTypes.h: 777
+RKProductListUInt8U4 = (1 << 12)# RKTypes.h: 778
 
-RKProductListUInt8U3 = (1 << 13)# RKTypes.h: 777
+RKProductListUInt8U3 = (1 << 13)# RKTypes.h: 778
 
-RKProductListUInt8U2 = (1 << 14)# RKTypes.h: 777
+RKProductListUInt8U2 = (1 << 14)# RKTypes.h: 778
 
-RKProductListUInt8U1 = (1 << 15)# RKTypes.h: 777
+RKProductListUInt8U1 = (1 << 15)# RKTypes.h: 778
 
-RKProductListUInt8ZVWDPR = 0x0000003F# RKTypes.h: 777
+RKProductListUInt8ZVWDPR = 0x0000003F# RKTypes.h: 778
 
-RKProductListUInt8ZVWDPRK = 0x0000007F# RKTypes.h: 777
+RKProductListUInt8ZVWDPRK = 0x0000007F# RKTypes.h: 778
 
-RKProductListUInt8ZVWDPRKS = 0x000001FF# RKTypes.h: 777
+RKProductListUInt8ZVWDPRKS = 0x000001FF# RKTypes.h: 778
 
-RKProductListUInt8ZVWDPRKSQ = 0x000003FF# RKTypes.h: 777
+RKProductListUInt8ZVWDPRKSQ = 0x000003FF# RKTypes.h: 778
 
-RKProductListUInt8All = 0x0000FFFF# RKTypes.h: 777
+RKProductListUInt8All = 0x0000FFFF# RKTypes.h: 778
 
-RKProductListFloatZ = (1 << 16)# RKTypes.h: 777
+RKProductListFloatZ = (1 << 16)# RKTypes.h: 778
 
-RKProductListFloatV = (1 << 17)# RKTypes.h: 777
+RKProductListFloatV = (1 << 17)# RKTypes.h: 778
 
-RKProductListFloatW = (1 << 18)# RKTypes.h: 777
+RKProductListFloatW = (1 << 18)# RKTypes.h: 778
 
-RKProductListFloatD = (1 << 19)# RKTypes.h: 777
+RKProductListFloatD = (1 << 19)# RKTypes.h: 778
 
-RKProductListFloatP = (1 << 20)# RKTypes.h: 777
+RKProductListFloatP = (1 << 20)# RKTypes.h: 778
 
-RKProductListFloatR = (1 << 21)# RKTypes.h: 777
+RKProductListFloatR = (1 << 21)# RKTypes.h: 778
 
-RKProductListFloatK = (1 << 22)# RKTypes.h: 777
+RKProductListFloatK = (1 << 22)# RKTypes.h: 778
 
-RKProductListFloatSh = (1 << 23)# RKTypes.h: 777
+RKProductListFloatSh = (1 << 23)# RKTypes.h: 778
 
-RKProductListFloatSv = (1 << 24)# RKTypes.h: 777
+RKProductListFloatSv = (1 << 24)# RKTypes.h: 778
 
-RKProductListFloatQ = (1 << 25)# RKTypes.h: 777
+RKProductListFloatQ = (1 << 25)# RKTypes.h: 778
 
-RKProductListFloatLh = (1 << 26)# RKTypes.h: 777
+RKProductListFloatLh = (1 << 26)# RKTypes.h: 778
 
-RKProductListFloatLv = (1 << 27)# RKTypes.h: 777
+RKProductListFloatLv = (1 << 27)# RKTypes.h: 778
 
-RKProductListFloatPXh = (1 << 28)# RKTypes.h: 777
+RKProductListFloatPXh = (1 << 28)# RKTypes.h: 778
 
-RKProductListFloatPXv = (1 << 29)# RKTypes.h: 777
+RKProductListFloatPXv = (1 << 29)# RKTypes.h: 778
 
-RKProductListFloatRXh = (1 << 30)# RKTypes.h: 777
+RKProductListFloatRXh = (1 << 30)# RKTypes.h: 778
 
-RKProductListFloatRXv = (1 << 31)# RKTypes.h: 777
+RKProductListFloatRXv = (1 << 31)# RKTypes.h: 778
 
-RKProductListFloatZVWDPR = 0x003F0000# RKTypes.h: 777
+RKProductListFloatZVWDPR = 0x003F0000# RKTypes.h: 778
 
-RKProductListFloatZVWDPRK = 0x007F0000# RKTypes.h: 777
+RKProductListFloatZVWDPRK = 0x007F0000# RKTypes.h: 778
 
-RKProductListFloatZVWDPRKS = 0x01FF0000# RKTypes.h: 777
+RKProductListFloatZVWDPRKS = 0x01FF0000# RKTypes.h: 778
 
-RKProductListFloatZVWDPRKLRXPX = 0xFC7F0000# RKTypes.h: 777
+RKProductListFloatZVWDPRKLRXPX = 0xFC7F0000# RKTypes.h: 778
 
-RKProductListFloatATSR = 0xFDFF0000# RKTypes.h: 777
+RKProductListFloatATSR = 0xFDFF0000# RKTypes.h: 778
 
-RKProductListFloatZVWDPRKSQ = 0x03FF0000# RKTypes.h: 777
+RKProductListFloatZVWDPRKSQ = 0x03FF0000# RKTypes.h: 778
 
-RKProductListFloatAll = 0xFFFF0000# RKTypes.h: 777
+RKProductListFloatAll = 0xFFFF0000# RKTypes.h: 778
 
-RKProductIndex = uint8_t# RKTypes.h: 825
+RKProductIndex = uint8_t# RKTypes.h: 826
 
-enum_anon_91 = c_int# RKTypes.h: 826
+enum_anon_91 = c_int# RKTypes.h: 827
 
-RKProductIndexZ = 0# RKTypes.h: 826
+RKProductIndexZ = 0# RKTypes.h: 827
 
-RKProductIndexV = (RKProductIndexZ + 1)# RKTypes.h: 826
+RKProductIndexV = (RKProductIndexZ + 1)# RKTypes.h: 827
 
-RKProductIndexW = (RKProductIndexV + 1)# RKTypes.h: 826
+RKProductIndexW = (RKProductIndexV + 1)# RKTypes.h: 827
 
-RKProductIndexD = (RKProductIndexW + 1)# RKTypes.h: 826
+RKProductIndexD = (RKProductIndexW + 1)# RKTypes.h: 827
 
-RKProductIndexP = (RKProductIndexD + 1)# RKTypes.h: 826
+RKProductIndexP = (RKProductIndexD + 1)# RKTypes.h: 827
 
-RKProductIndexR = (RKProductIndexP + 1)# RKTypes.h: 826
+RKProductIndexR = (RKProductIndexP + 1)# RKTypes.h: 827
 
-RKProductIndexK = (RKProductIndexR + 1)# RKTypes.h: 826
+RKProductIndexK = (RKProductIndexR + 1)# RKTypes.h: 827
 
-RKProductIndexSh = (RKProductIndexK + 1)# RKTypes.h: 826
+RKProductIndexSh = (RKProductIndexK + 1)# RKTypes.h: 827
 
-RKProductIndexSv = (RKProductIndexSh + 1)# RKTypes.h: 826
+RKProductIndexSv = (RKProductIndexSh + 1)# RKTypes.h: 827
 
-RKProductIndexQ = (RKProductIndexSv + 1)# RKTypes.h: 826
+RKProductIndexQ = (RKProductIndexSv + 1)# RKTypes.h: 827
 
-RKProductIndexLh = (RKProductIndexQ + 1)# RKTypes.h: 826
+RKProductIndexLh = (RKProductIndexQ + 1)# RKTypes.h: 827
 
-RKProductIndexLv = (RKProductIndexLh + 1)# RKTypes.h: 826
+RKProductIndexLv = (RKProductIndexLh + 1)# RKTypes.h: 827
 
-RKProductIndexPXh = (RKProductIndexLv + 1)# RKTypes.h: 826
+RKProductIndexPXh = (RKProductIndexLv + 1)# RKTypes.h: 827
 
-RKProductIndexPXv = (RKProductIndexPXh + 1)# RKTypes.h: 826
+RKProductIndexPXv = (RKProductIndexPXh + 1)# RKTypes.h: 827
 
-RKProductIndexRXh = (RKProductIndexPXv + 1)# RKTypes.h: 826
+RKProductIndexRXh = (RKProductIndexPXv + 1)# RKTypes.h: 827
 
-RKProductIndexRXv = (RKProductIndexRXh + 1)# RKTypes.h: 826
+RKProductIndexRXv = (RKProductIndexRXh + 1)# RKTypes.h: 827
 
-RKProductIndexZv = (RKProductIndexRXv + 1)# RKTypes.h: 826
+RKProductIndexZv = (RKProductIndexRXv + 1)# RKTypes.h: 827
 
-RKProductIndexVv = (RKProductIndexZv + 1)# RKTypes.h: 826
+RKProductIndexVv = (RKProductIndexZv + 1)# RKTypes.h: 827
 
-RKProductIndexWv = (RKProductIndexVv + 1)# RKTypes.h: 826
+RKProductIndexWv = (RKProductIndexVv + 1)# RKTypes.h: 827
 
-RKProductIndexCount = (RKProductIndexWv + 1)# RKTypes.h: 826
+RKProductIndexCount = (RKProductIndexWv + 1)# RKTypes.h: 827
 
-RKProductType = uint8_t# RKTypes.h: 849
+RKProductType = uint8_t# RKTypes.h: 850
 
-enum_anon_92 = c_int# RKTypes.h: 850
+enum_anon_92 = c_int# RKTypes.h: 851
 
-RKProductTypeUnknown = 0# RKTypes.h: 850
+RKProductTypeUnknown = 0# RKTypes.h: 851
 
-RKProductTypeCellMatch = 1# RKTypes.h: 850
+RKProductTypeCellMatch = 1# RKTypes.h: 851
 
-RKProductTypePPI = (1 << 1)# RKTypes.h: 850
+RKProductTypePPI = (1 << 1)# RKTypes.h: 851
 
-RKProductTypeCAPPI = (1 << 2)# RKTypes.h: 850
+RKProductTypeCAPPI = (1 << 2)# RKTypes.h: 851
 
-RKConfigKey = uint32_t# RKTypes.h: 857
+RKConfigKey = uint32_t# RKTypes.h: 858
 
-enum_anon_93 = c_int# RKTypes.h: 858
+enum_anon_93 = c_int# RKTypes.h: 859
 
-RKConfigKeyNull = 0# RKTypes.h: 858
+RKConfigKeyNull = 0# RKTypes.h: 859
 
-RKConfigKeyVolumeIndex = (RKConfigKeyNull + 1)# RKTypes.h: 858
+RKConfigKeyVolumeIndex = (RKConfigKeyNull + 1)# RKTypes.h: 859
 
-RKConfigKeySweepIndex = (RKConfigKeyVolumeIndex + 1)# RKTypes.h: 858
+RKConfigKeySweepIndex = (RKConfigKeyVolumeIndex + 1)# RKTypes.h: 859
 
-RKConfigKeySweepElevation = (RKConfigKeySweepIndex + 1)# RKTypes.h: 858
+RKConfigKeySweepElevation = (RKConfigKeySweepIndex + 1)# RKTypes.h: 859
 
-RKConfigKeySweepAzimuth = (RKConfigKeySweepElevation + 1)# RKTypes.h: 858
+RKConfigKeySweepAzimuth = (RKConfigKeySweepElevation + 1)# RKTypes.h: 859
 
-RKConfigKeyPositionMarker = (RKConfigKeySweepAzimuth + 1)# RKTypes.h: 858
+RKConfigKeyPositionMarker = (RKConfigKeySweepAzimuth + 1)# RKTypes.h: 859
 
-RKConfigKeyPRT = (RKConfigKeyPositionMarker + 1)# RKTypes.h: 858
+RKConfigKeyPRT = (RKConfigKeyPositionMarker + 1)# RKTypes.h: 859
 
-RKConfigKeyPRF = (RKConfigKeyPRT + 1)# RKTypes.h: 858
+RKConfigKeyPRF = (RKConfigKeyPRT + 1)# RKTypes.h: 859
 
-RKConfigKeyDualPRF = (RKConfigKeyPRF + 1)# RKTypes.h: 858
+RKConfigKeyDualPRF = (RKConfigKeyPRF + 1)# RKTypes.h: 859
 
-RKConfigKeyPulseGateCount = (RKConfigKeyDualPRF + 1)# RKTypes.h: 858
+RKConfigKeyPulseGateCount = (RKConfigKeyDualPRF + 1)# RKTypes.h: 859
 
-RKConfigKeyPulseGateSize = (RKConfigKeyPulseGateCount + 1)# RKTypes.h: 858
+RKConfigKeyPulseGateSize = (RKConfigKeyPulseGateCount + 1)# RKTypes.h: 859
 
-RKConfigKeyPulseWidth = (RKConfigKeyPulseGateSize + 1)# RKTypes.h: 858
+RKConfigKeyPulseWidth = (RKConfigKeyPulseGateSize + 1)# RKTypes.h: 859
 
-RKConfigKeyWaveform = (RKConfigKeyPulseWidth + 1)# RKTypes.h: 858
+RKConfigKeyWaveform = (RKConfigKeyPulseWidth + 1)# RKTypes.h: 859
 
-RKConfigKeyWaveformDecimate = (RKConfigKeyWaveform + 1)# RKTypes.h: 858
+RKConfigKeyWaveformDecimate = (RKConfigKeyWaveform + 1)# RKTypes.h: 859
 
-RKConfigKeyWaveformId = (RKConfigKeyWaveformDecimate + 1)# RKTypes.h: 858
+RKConfigKeyWaveformId = (RKConfigKeyWaveformDecimate + 1)# RKTypes.h: 859
 
-RKConfigKeyWaveformName = (RKConfigKeyWaveformId + 1)# RKTypes.h: 858
+RKConfigKeyWaveformName = (RKConfigKeyWaveformId + 1)# RKTypes.h: 859
 
-RKConfigKeySystemNoise = (RKConfigKeyWaveformName + 1)# RKTypes.h: 858
+RKConfigKeySystemNoise = (RKConfigKeyWaveformName + 1)# RKTypes.h: 859
 
-RKConfigKeySystemZCal = (RKConfigKeySystemNoise + 1)# RKTypes.h: 858
+RKConfigKeySystemZCal = (RKConfigKeySystemNoise + 1)# RKTypes.h: 859
 
-RKConfigKeySystemDCal = (RKConfigKeySystemZCal + 1)# RKTypes.h: 858
+RKConfigKeySystemDCal = (RKConfigKeySystemZCal + 1)# RKTypes.h: 859
 
-RKConfigKeySystemPCal = (RKConfigKeySystemDCal + 1)# RKTypes.h: 858
+RKConfigKeySystemPCal = (RKConfigKeySystemDCal + 1)# RKTypes.h: 859
 
-RKConfigKeyWaveformCalibration = (RKConfigKeySystemPCal + 1)# RKTypes.h: 858
+RKConfigKeyWaveformCalibration = (RKConfigKeySystemPCal + 1)# RKTypes.h: 859
 
-RKConfigKeySNRThreshold = (RKConfigKeyWaveformCalibration + 1)# RKTypes.h: 858
+RKConfigKeySNRThreshold = (RKConfigKeyWaveformCalibration + 1)# RKTypes.h: 859
 
-RKConfigKeySQIThreshold = (RKConfigKeySNRThreshold + 1)# RKTypes.h: 858
+RKConfigKeySQIThreshold = (RKConfigKeySNRThreshold + 1)# RKTypes.h: 859
 
-RKConfigKeyVCPDefinition = (RKConfigKeySQIThreshold + 1)# RKTypes.h: 858
+RKConfigKeyVCPDefinition = (RKConfigKeySQIThreshold + 1)# RKTypes.h: 859
 
-RKConfigKeyRingFilterGateCount = (RKConfigKeyVCPDefinition + 1)# RKTypes.h: 858
+RKConfigKeyRingFilterGateCount = (RKConfigKeyVCPDefinition + 1)# RKTypes.h: 859
 
-RKConfigKeyTransitionGateCount = (RKConfigKeyRingFilterGateCount + 1)# RKTypes.h: 858
+RKConfigKeyTransitionGateCount = (RKConfigKeyRingFilterGateCount + 1)# RKTypes.h: 859
 
-RKConfigKeyUserIntegerParameters = (RKConfigKeyTransitionGateCount + 1)# RKTypes.h: 858
+RKConfigKeyUserIntegerParameters = (RKConfigKeyTransitionGateCount + 1)# RKTypes.h: 859
 
-RKConfigKeyUserFloatParameters = (RKConfigKeyUserIntegerParameters + 1)# RKTypes.h: 858
+RKConfigKeyUserFloatParameters = (RKConfigKeyUserIntegerParameters + 1)# RKTypes.h: 859
 
-RKConfigKeyUserResource = (RKConfigKeyUserFloatParameters + 1)# RKTypes.h: 858
+RKConfigKeyUserResource = (RKConfigKeyUserFloatParameters + 1)# RKTypes.h: 859
 
-RKConfigKeyMomentMethod = (RKConfigKeyUserResource + 1)# RKTypes.h: 858
+RKConfigKeyMomentMethod = (RKConfigKeyUserResource + 1)# RKTypes.h: 859
 
-RKConfigKeyCount = (RKConfigKeyMomentMethod + 1)# RKTypes.h: 858
+RKConfigKeyCount = (RKConfigKeyMomentMethod + 1)# RKTypes.h: 859
 
-RKHealthNode = uint8_t# RKTypes.h: 892
+RKHealthNode = uint8_t# RKTypes.h: 893
 
-enum_anon_94 = c_int# RKTypes.h: 893
+enum_anon_94 = c_int# RKTypes.h: 894
 
-RKHealthNodeRadarKit = 0# RKTypes.h: 893
+RKHealthNodeRadarKit = 0# RKTypes.h: 894
 
-RKHealthNodeTransceiver = (RKHealthNodeRadarKit + 1)# RKTypes.h: 893
+RKHealthNodeTransceiver = (RKHealthNodeRadarKit + 1)# RKTypes.h: 894
 
-RKHealthNodePedestal = (RKHealthNodeTransceiver + 1)# RKTypes.h: 893
+RKHealthNodePedestal = (RKHealthNodeTransceiver + 1)# RKTypes.h: 894
 
-RKHealthNodeTweeta = (RKHealthNodePedestal + 1)# RKTypes.h: 893
+RKHealthNodeTweeta = (RKHealthNodePedestal + 1)# RKTypes.h: 894
 
-RKHealthNodeUser0 = (RKHealthNodeTweeta + 1)# RKTypes.h: 893
+RKHealthNodeUser0 = (RKHealthNodeTweeta + 1)# RKTypes.h: 894
 
-RKHealthNodeUser1 = (RKHealthNodeUser0 + 1)# RKTypes.h: 893
+RKHealthNodeUser1 = (RKHealthNodeUser0 + 1)# RKTypes.h: 894
 
-RKHealthNodeUser2 = (RKHealthNodeUser1 + 1)# RKTypes.h: 893
+RKHealthNodeUser2 = (RKHealthNodeUser1 + 1)# RKTypes.h: 894
 
-RKHealthNodeUser3 = (RKHealthNodeUser2 + 1)# RKTypes.h: 893
+RKHealthNodeUser3 = (RKHealthNodeUser2 + 1)# RKTypes.h: 894
 
-RKHealthNodeUser4 = (RKHealthNodeUser3 + 1)# RKTypes.h: 893
+RKHealthNodeUser4 = (RKHealthNodeUser3 + 1)# RKTypes.h: 894
 
-RKHealthNodeUser5 = (RKHealthNodeUser4 + 1)# RKTypes.h: 893
+RKHealthNodeUser5 = (RKHealthNodeUser4 + 1)# RKTypes.h: 894
 
-RKHealthNodeUser6 = (RKHealthNodeUser5 + 1)# RKTypes.h: 893
+RKHealthNodeUser6 = (RKHealthNodeUser5 + 1)# RKTypes.h: 894
 
-RKHealthNodeUser7 = (RKHealthNodeUser6 + 1)# RKTypes.h: 893
+RKHealthNodeUser7 = (RKHealthNodeUser6 + 1)# RKTypes.h: 894
 
-RKHealthNodeCount = (RKHealthNodeUser7 + 1)# RKTypes.h: 893
+RKHealthNodeCount = (RKHealthNodeUser7 + 1)# RKTypes.h: 894
 
-RKHealthNodeInvalid = (RKHealthNode (ord_if_char((-1)))).value# RKTypes.h: 893
+RKHealthNodeInvalid = (RKHealthNode (ord_if_char((-1)))).value# RKTypes.h: 894
 
-RKScriptProperty = uint8_t# RKTypes.h: 910
+RKScriptProperty = uint8_t# RKTypes.h: 911
 
-enum_anon_95 = c_int# RKTypes.h: 911
+enum_anon_95 = c_int# RKTypes.h: 912
 
-RKScriptPropertyNull = 0# RKTypes.h: 911
+RKScriptPropertyNull = 0# RKTypes.h: 912
 
-RKScriptPropertyProduceZip = 1# RKTypes.h: 911
+RKScriptPropertyProduceZip = 1# RKTypes.h: 912
 
-RKScriptPropertyProduceTgz = (1 << 1)# RKTypes.h: 911
+RKScriptPropertyProduceTgz = (1 << 1)# RKTypes.h: 912
 
-RKScriptPropertyProduceTarXz = (1 << 2)# RKTypes.h: 911
+RKScriptPropertyProduceTarXz = (1 << 2)# RKTypes.h: 912
 
-RKScriptPropertyProduceTxz = (1 << 3)# RKTypes.h: 911
+RKScriptPropertyProduceTxz = (1 << 3)# RKTypes.h: 912
 
-RKScriptPropertyProduceArchive = (((RKScriptPropertyProduceZip | RKScriptPropertyProduceTgz) | RKScriptPropertyProduceTarXz) | RKScriptPropertyProduceTxz)# RKTypes.h: 911
+RKScriptPropertyProduceArchive = (((RKScriptPropertyProduceZip | RKScriptPropertyProduceTgz) | RKScriptPropertyProduceTarXz) | RKScriptPropertyProduceTxz)# RKTypes.h: 912
 
-RKScriptPropertyRemoveNCFiles = (1 << 4)# RKTypes.h: 911
+RKScriptPropertyRemoveNCFiles = (1 << 4)# RKTypes.h: 912
 
-RKEngineState = uint32_t# RKTypes.h: 947
+RKEngineState = uint32_t# RKTypes.h: 948
 
-enum_anon_96 = c_int# RKTypes.h: 948
+enum_anon_96 = c_int# RKTypes.h: 949
 
-RKEngineStateNull = 0# RKTypes.h: 948
+RKEngineStateNull = 0# RKTypes.h: 949
 
-RKEngineStateSleep0 = 1# RKTypes.h: 948
+RKEngineStateSleep0 = 1# RKTypes.h: 949
 
-RKEngineStateSleep1 = (1 << 1)# RKTypes.h: 948
+RKEngineStateSleep1 = (1 << 1)# RKTypes.h: 949
 
-RKEngineStateSleep2 = (1 << 2)# RKTypes.h: 948
+RKEngineStateSleep2 = (1 << 2)# RKTypes.h: 949
 
-RKEngineStateSleep3 = (1 << 3)# RKTypes.h: 948
+RKEngineStateSleep3 = (1 << 3)# RKTypes.h: 949
 
-RKEngineStateSleepMask = 0x0000000F# RKTypes.h: 948
+RKEngineStateSleepMask = 0x0000000F# RKTypes.h: 949
 
-RKEngineStateWritingFile = (1 << 4)# RKTypes.h: 948
+RKEngineStateWritingFile = (1 << 4)# RKTypes.h: 949
 
-RKEngineStateMemoryChange = (1 << 5)# RKTypes.h: 948
+RKEngineStateMemoryChange = (1 << 5)# RKTypes.h: 949
 
-RKEngineStateSuspended = (1 << 6)# RKTypes.h: 948
+RKEngineStateSuspended = (1 << 6)# RKTypes.h: 949
 
-RKEngineStateBusyMask = 0x000000F0# RKTypes.h: 948
+RKEngineStateBusyMask = 0x000000F0# RKTypes.h: 949
 
-RKEngineStateReserved = (1 << 7)# RKTypes.h: 948
+RKEngineStateReserved = (1 << 7)# RKTypes.h: 949
 
-RKEngineStateAllocated = (1 << 8)# RKTypes.h: 948
+RKEngineStateAllocated = (1 << 8)# RKTypes.h: 949
 
-RKEngineStateProperlyWired = (1 << 9)# RKTypes.h: 948
+RKEngineStateProperlyWired = (1 << 9)# RKTypes.h: 949
 
-RKEngineStateActivating = (1 << 10)# RKTypes.h: 948
+RKEngineStateActivating = (1 << 10)# RKTypes.h: 949
 
-RKEngineStateDeactivating = (1 << 11)# RKTypes.h: 948
+RKEngineStateDeactivating = (1 << 11)# RKTypes.h: 949
 
-RKEngineStateActive = (1 << 13)# RKTypes.h: 948
+RKEngineStateActive = (1 << 13)# RKTypes.h: 949
 
-RKEngineStateWantActive = (1 << 15)# RKTypes.h: 948
+RKEngineStateWantActive = (1 << 15)# RKTypes.h: 949
 
-RKEngineStateMainMask = 0x0000FF00# RKTypes.h: 948
+RKEngineStateMainMask = 0x0000FF00# RKTypes.h: 949
 
-RKEngineStateChildAllocated = (1 << 16)# RKTypes.h: 948
+RKEngineStateChildAllocated = (1 << 16)# RKTypes.h: 949
 
-RKEngineStateChildProperlyWired = (1 << 17)# RKTypes.h: 948
+RKEngineStateChildProperlyWired = (1 << 17)# RKTypes.h: 949
 
-RKEngineStateChildActivating = (1 << 18)# RKTypes.h: 948
+RKEngineStateChildActivating = (1 << 18)# RKTypes.h: 949
 
-RKEngineStateChildDeactivating = (1 << 19)# RKTypes.h: 948
+RKEngineStateChildDeactivating = (1 << 19)# RKTypes.h: 949
 
-RKEngineStateChildActive = (1 << 20)# RKTypes.h: 948
+RKEngineStateChildActive = (1 << 20)# RKTypes.h: 949
 
-RKEngineStateChildMask = 0x001F0000# RKTypes.h: 948
+RKEngineStateChildMask = 0x001F0000# RKTypes.h: 949
 
-RKStatusEnum = uint32_t# RKTypes.h: 975
+RKStatusEnum = uint32_t# RKTypes.h: 976
 
-enum_anon_97 = c_int# RKTypes.h: 976
+enum_anon_97 = c_int# RKTypes.h: 977
 
-RKStatusEnumNormal = 0# RKTypes.h: 976
+RKStatusEnumNormal = 0# RKTypes.h: 977
 
-RKStatusEnumActive = 0# RKTypes.h: 976
+RKStatusEnumActive = 0# RKTypes.h: 977
 
-RKStatusEnumHigh = 1# RKTypes.h: 976
+RKStatusEnumHigh = 1# RKTypes.h: 977
 
-RKStatusEnumStandby = 1# RKTypes.h: 976
+RKStatusEnumStandby = 1# RKTypes.h: 977
 
-RKStatusEnumInactive = 1# RKTypes.h: 976
+RKStatusEnumInactive = 1# RKTypes.h: 977
 
-RKStatusEnumOutOfRange = 1# RKTypes.h: 976
+RKStatusEnumOutOfRange = 1# RKTypes.h: 977
 
-RKStatusEnumTooHigh = 2# RKTypes.h: 976
+RKStatusEnumTooHigh = 2# RKTypes.h: 977
 
-RKStatusEnumNotOperational = 2# RKTypes.h: 976
+RKStatusEnumNotOperational = 2# RKTypes.h: 977
 
-RKStatusEnumOff = 2# RKTypes.h: 976
+RKStatusEnumOff = 2# RKTypes.h: 977
 
-RKStatusEnumFault = 2# RKTypes.h: 976
+RKStatusEnumFault = 2# RKTypes.h: 977
 
-RKStatusEnumWarning = 2# RKTypes.h: 976
+RKStatusEnumWarning = 2# RKTypes.h: 977
 
-RKStatusEnumCritical = 3# RKTypes.h: 976
+RKStatusEnumCritical = 3# RKTypes.h: 977
 
-RKStatusEnumInvalid = 4# RKTypes.h: 976
+RKStatusEnumInvalid = 4# RKTypes.h: 977
 
-RKStatusEnumBeyondCritical = 4# RKTypes.h: 976
+RKStatusEnumBeyondCritical = 4# RKTypes.h: 977
 
-RKStatusEnumNotWired = 5# RKTypes.h: 976
+RKStatusEnumNotWired = 5# RKTypes.h: 977
 
-RKStatusEnumOld = 5# RKTypes.h: 976
+RKStatusEnumOld = 5# RKTypes.h: 977
 
-RKFileType = uint32_t# RKTypes.h: 1000
+RKFileType = uint32_t# RKTypes.h: 1001
 
-enum_anon_98 = c_int# RKTypes.h: 1001
+enum_anon_98 = c_int# RKTypes.h: 1002
 
-RKFileTypeIQ = 0# RKTypes.h: 1001
+RKFileTypeIQ = 0# RKTypes.h: 1002
 
-RKFileTypeMoment = (RKFileTypeIQ + 1)# RKTypes.h: 1001
+RKFileTypeMoment = (RKFileTypeIQ + 1)# RKTypes.h: 1002
 
-RKFileTypeHealth = (RKFileTypeMoment + 1)# RKTypes.h: 1001
+RKFileTypeHealth = (RKFileTypeMoment + 1)# RKTypes.h: 1002
 
-RKFileTypeLog = (RKFileTypeHealth + 1)# RKTypes.h: 1001
+RKFileTypeLog = (RKFileTypeHealth + 1)# RKTypes.h: 1002
 
-RKFileTypeCount = (RKFileTypeLog + 1)# RKTypes.h: 1001
+RKFileTypeCount = (RKFileTypeLog + 1)# RKTypes.h: 1002
 
-RKStream = uint64_t# RKTypes.h: 1009
+RKStream = uint64_t# RKTypes.h: 1010
 
-enum_anon_99 = c_int# RKTypes.h: 1010
+enum_anon_99 = c_int# RKTypes.h: 1011
 
-RKStreamNull = 0# RKTypes.h: 1010
+RKStreamNull = 0# RKTypes.h: 1011
 
-RKStreamNone = 0# RKTypes.h: 1010
+RKStreamNone = 0# RKTypes.h: 1011
 
-RKStreamStatusMask = 0x0F# RKTypes.h: 1010
+RKStreamStatusMask = 0x0F# RKTypes.h: 1011
 
-RKStreamStatusPositions = 1# RKTypes.h: 1010
+RKStreamStatusPositions = 1# RKTypes.h: 1011
 
-RKStreamStatusPulses = 2# RKTypes.h: 1010
+RKStreamStatusPulses = 2# RKTypes.h: 1011
 
-RKStreamStatusRays = 3# RKTypes.h: 1010
+RKStreamStatusRays = 3# RKTypes.h: 1011
 
-RKStreamStatusIngest = 4# RKTypes.h: 1010
+RKStreamStatusIngest = 4# RKTypes.h: 1011
 
-RKStreamStatusEngines = 5# RKTypes.h: 1010
+RKStreamStatusEngines = 5# RKTypes.h: 1011
 
-RKStreamStatusBuffers = 6# RKTypes.h: 1010
+RKStreamStatusBuffers = 6# RKTypes.h: 1011
 
-RKStreamASCIIArtZ = 7# RKTypes.h: 1010
+RKStreamASCIIArtZ = 7# RKTypes.h: 1011
 
-RKStreamASCIIArtHealth = 8# RKTypes.h: 1010
+RKStreamASCIIArtHealth = 8# RKTypes.h: 1011
 
-RKStreamASCIIArtVCP = 9# RKTypes.h: 1010
+RKStreamASCIIArtVCP = 9# RKTypes.h: 1011
 
-RKStreamStatusAll = 0xFF# RKTypes.h: 1010
+RKStreamStatusAll = 0xFF# RKTypes.h: 1011
 
-RKStreamHealthInJSON = (1 << 5)# RKTypes.h: 1010
+RKStreamHealthInJSON = (1 << 5)# RKTypes.h: 1011
 
-RKStreamStatusEngineBinary = (1 << 6)# RKTypes.h: 1010
+RKStreamStatusEngineBinary = (1 << 6)# RKTypes.h: 1011
 
-RKStreamStatusProcessorStatus = (1 << 7)# RKTypes.h: 1010
+RKStreamStatusProcessorStatus = (1 << 7)# RKTypes.h: 1011
 
-RKStreamDisplayIQ = (1 << 8)# RKTypes.h: 1010
+RKStreamDisplayIQ = (1 << 8)# RKTypes.h: 1011
 
-RKStreamDisplayIQFiltered = (1 << 9)# RKTypes.h: 1010
+RKStreamDisplayIQFiltered = (1 << 9)# RKTypes.h: 1011
 
-RKStreamProductIQ = (1 << 10)# RKTypes.h: 1010
+RKStreamProductIQ = (1 << 10)# RKTypes.h: 1011
 
-RKStreamProductIQFiltered = (1 << 11)# RKTypes.h: 1010
+RKStreamProductIQFiltered = (1 << 11)# RKTypes.h: 1011
 
-RKStreamControl = (1 << 15)# RKTypes.h: 1010
+RKStreamControl = (1 << 15)# RKTypes.h: 1011
 
-RKStreamScopeStuff = 0x0000000000000300# RKTypes.h: 1010
+RKStreamScopeStuff = 0x0000000000000300# RKTypes.h: 1011
 
-RKStreamDisplayZ = (1 << 16)# RKTypes.h: 1010
+RKStreamDisplayZ = (1 << 16)# RKTypes.h: 1011
 
-RKStreamDisplayV = (1 << 17)# RKTypes.h: 1010
+RKStreamDisplayV = (1 << 17)# RKTypes.h: 1011
 
-RKStreamDisplayW = (1 << 18)# RKTypes.h: 1010
+RKStreamDisplayW = (1 << 18)# RKTypes.h: 1011
 
-RKStreamDisplayD = (1 << 19)# RKTypes.h: 1010
+RKStreamDisplayD = (1 << 19)# RKTypes.h: 1011
 
-RKStreamDisplayP = (1 << 20)# RKTypes.h: 1010
+RKStreamDisplayP = (1 << 20)# RKTypes.h: 1011
 
-RKStreamDisplayR = (1 << 21)# RKTypes.h: 1010
+RKStreamDisplayR = (1 << 21)# RKTypes.h: 1011
 
-RKStreamDisplayK = (1 << 22)# RKTypes.h: 1010
+RKStreamDisplayK = (1 << 22)# RKTypes.h: 1011
 
-RKStreamDisplaySh = (1 << 23)# RKTypes.h: 1010
+RKStreamDisplaySh = (1 << 23)# RKTypes.h: 1011
 
-RKStreamDisplaySv = (1 << 24)# RKTypes.h: 1010
+RKStreamDisplaySv = (1 << 24)# RKTypes.h: 1011
 
-RKStreamDisplayQ = (1 << 25)# RKTypes.h: 1010
+RKStreamDisplayQ = (1 << 25)# RKTypes.h: 1011
 
-RKStreamDisplayZVWDPRKS = 0x0000000001FF0000# RKTypes.h: 1010
+RKStreamDisplayZVWDPRKS = 0x0000000001FF0000# RKTypes.h: 1011
 
-RKStreamDisplayAll = 0x0000000003FF0000# RKTypes.h: 1010
+RKStreamDisplayAll = 0x0000000003FF0000# RKTypes.h: 1011
 
-RKStreamProductZ = (1 << 32)# RKTypes.h: 1010
+RKStreamProductZ = (1 << 32)# RKTypes.h: 1011
 
-RKStreamProductV = (1 << 33)# RKTypes.h: 1010
+RKStreamProductV = (1 << 33)# RKTypes.h: 1011
 
-RKStreamProductW = (1 << 34)# RKTypes.h: 1010
+RKStreamProductW = (1 << 34)# RKTypes.h: 1011
 
-RKStreamProductD = (1 << 35)# RKTypes.h: 1010
+RKStreamProductD = (1 << 35)# RKTypes.h: 1011
 
-RKStreamProductP = (1 << 36)# RKTypes.h: 1010
+RKStreamProductP = (1 << 36)# RKTypes.h: 1011
 
-RKStreamProductR = (1 << 37)# RKTypes.h: 1010
+RKStreamProductR = (1 << 37)# RKTypes.h: 1011
 
-RKStreamProductK = (1 << 38)# RKTypes.h: 1010
+RKStreamProductK = (1 << 38)# RKTypes.h: 1011
 
-RKStreamProductSh = (1 << 39)# RKTypes.h: 1010
+RKStreamProductSh = (1 << 39)# RKTypes.h: 1011
 
-RKStreamProductSv = (1 << 40)# RKTypes.h: 1010
+RKStreamProductSv = (1 << 40)# RKTypes.h: 1011
 
-RKStreamProductQ = (1 << 41)# RKTypes.h: 1010
+RKStreamProductQ = (1 << 41)# RKTypes.h: 1011
 
-RKStreamProductZVWDPRKS = 0x000001FF00000000# RKTypes.h: 1010
+RKStreamProductZVWDPRKS = 0x000001FF00000000# RKTypes.h: 1011
 
-RKStreamProductAll = 0x000003FF00000000# RKTypes.h: 1010
+RKStreamProductAll = 0x000003FF00000000# RKTypes.h: 1011
 
-RKStreamSweepZ = (1 << 48)# RKTypes.h: 1010
+RKStreamSweepZ = (1 << 48)# RKTypes.h: 1011
 
-RKStreamSweepV = (1 << 49)# RKTypes.h: 1010
+RKStreamSweepV = (1 << 49)# RKTypes.h: 1011
 
-RKStreamSweepW = (1 << 50)# RKTypes.h: 1010
+RKStreamSweepW = (1 << 50)# RKTypes.h: 1011
 
-RKStreamSweepD = (1 << 51)# RKTypes.h: 1010
+RKStreamSweepD = (1 << 51)# RKTypes.h: 1011
 
-RKStreamSweepP = (1 << 52)# RKTypes.h: 1010
+RKStreamSweepP = (1 << 52)# RKTypes.h: 1011
 
-RKStreamSweepR = (1 << 53)# RKTypes.h: 1010
+RKStreamSweepR = (1 << 53)# RKTypes.h: 1011
 
-RKStreamSweepK = (1 << 54)# RKTypes.h: 1010
+RKStreamSweepK = (1 << 54)# RKTypes.h: 1011
 
-RKStreamSweepSh = (1 << 55)# RKTypes.h: 1010
+RKStreamSweepSh = (1 << 55)# RKTypes.h: 1011
 
-RKStreamSweepSv = (1 << 56)# RKTypes.h: 1010
+RKStreamSweepSv = (1 << 56)# RKTypes.h: 1011
 
-RKStreamSweepQ = (1 << 57)# RKTypes.h: 1010
+RKStreamSweepQ = (1 << 57)# RKTypes.h: 1011
 
-RKStreamSweepZVWDPRKS = 0x01FF000000000000# RKTypes.h: 1010
+RKStreamSweepZVWDPRKS = 0x01FF000000000000# RKTypes.h: 1011
 
-RKStreamSweepAll = 0x03FF000000000000# RKTypes.h: 1010
+RKStreamSweepAll = 0x03FF000000000000# RKTypes.h: 1011
 
-RKStreamAlmostEverything = 0x03FF03FF03FFF000# RKTypes.h: 1010
+RKStreamAlmostEverything = 0x03FF03FF03FFF000# RKTypes.h: 1011
 
-RKStreamStatusTerminalChange = 0x0400000000000000# RKTypes.h: 1010
+RKStreamStatusTerminalChange = 0x0400000000000000# RKTypes.h: 1011
 
-RKHostStatus = uint8_t# RKTypes.h: 1073
+RKHostStatus = uint8_t# RKTypes.h: 1074
 
-enum_anon_100 = c_int# RKTypes.h: 1074
+enum_anon_100 = c_int# RKTypes.h: 1075
 
-RKHostStatusUnknown = 0# RKTypes.h: 1074
+RKHostStatusUnknown = 0# RKTypes.h: 1075
 
-RKHostStatusUnreachable = (RKHostStatusUnknown + 1)# RKTypes.h: 1074
+RKHostStatusUnreachable = (RKHostStatusUnknown + 1)# RKTypes.h: 1075
 
-RKHostStatusPartiallyReachable = (RKHostStatusUnreachable + 1)# RKTypes.h: 1074
+RKHostStatusPartiallyReachable = (RKHostStatusUnreachable + 1)# RKTypes.h: 1075
 
-RKHostStatusReachableUnusual = (RKHostStatusPartiallyReachable + 1)# RKTypes.h: 1074
+RKHostStatusReachableUnusual = (RKHostStatusPartiallyReachable + 1)# RKTypes.h: 1075
 
-RKHostStatusReachable = (RKHostStatusReachableUnusual + 1)# RKTypes.h: 1074
+RKHostStatusReachable = (RKHostStatusReachableUnusual + 1)# RKTypes.h: 1075
 
-RKProductStatus = uint32_t# RKTypes.h: 1082
+RKProductStatus = uint32_t# RKTypes.h: 1083
 
-enum_anon_101 = c_int# RKTypes.h: 1083
+enum_anon_101 = c_int# RKTypes.h: 1084
 
-RKProductStatusVacant = 0# RKTypes.h: 1083
+RKProductStatusVacant = 0# RKTypes.h: 1084
 
-RKProductStatusActive = (1 << 0)# RKTypes.h: 1083
+RKProductStatusActive = (1 << 0)# RKTypes.h: 1084
 
-RKProductStatusBusy = (1 << 1)# RKTypes.h: 1083
+RKProductStatusBusy = (1 << 1)# RKTypes.h: 1084
 
-RKProductStatusSkipped = (1 << 2)# RKTypes.h: 1083
+RKProductStatusSkipped = (1 << 2)# RKTypes.h: 1084
 
-RKProductStatusSleep0 = (1 << 4)# RKTypes.h: 1083
+RKProductStatusSleep0 = (1 << 4)# RKTypes.h: 1084
 
-RKProductStatusSleep1 = (1 << 5)# RKTypes.h: 1083
+RKProductStatusSleep1 = (1 << 5)# RKTypes.h: 1084
 
-RKProductStatusSleep2 = (1 << 6)# RKTypes.h: 1083
+RKProductStatusSleep2 = (1 << 6)# RKTypes.h: 1084
 
-RKProductStatusSleep3 = (1 << 7)# RKTypes.h: 1083
+RKProductStatusSleep3 = (1 << 7)# RKTypes.h: 1084
 
-RKTextPreferences = uint32_t# RKTypes.h: 1094
+RKTextPreferences = uint32_t# RKTypes.h: 1095
 
-enum_anon_102 = c_int# RKTypes.h: 1095
+enum_anon_102 = c_int# RKTypes.h: 1096
 
-RKTextPreferencesNone = 0# RKTypes.h: 1095
+RKTextPreferencesNone = 0# RKTypes.h: 1096
 
-RKTextPreferencesShowColor = 1# RKTypes.h: 1095
+RKTextPreferencesShowColor = 1# RKTypes.h: 1096
 
-RKTextPreferencesDrawBackground = (1 << 1)# RKTypes.h: 1095
+RKTextPreferencesDrawBackground = (1 << 1)# RKTypes.h: 1096
 
-RKTextPreferencesWindowSizeMask = (7 << 2)# RKTypes.h: 1095
+RKTextPreferencesWindowSizeMask = (7 << 2)# RKTypes.h: 1096
 
-RKTextPreferencesWindowSize80x25 = (0 << 2)# RKTypes.h: 1095
+RKTextPreferencesWindowSize80x25 = (0 << 2)# RKTypes.h: 1096
 
-RKTextPreferencesWindowSize80x40 = (1 << 2)# RKTypes.h: 1095
+RKTextPreferencesWindowSize80x40 = (1 << 2)# RKTypes.h: 1096
 
-RKTextPreferencesWindowSize80x50 = (2 << 2)# RKTypes.h: 1095
+RKTextPreferencesWindowSize80x50 = (2 << 2)# RKTypes.h: 1096
 
-RKTextPreferencesWindowSize120x40 = (3 << 2)# RKTypes.h: 1095
+RKTextPreferencesWindowSize120x40 = (3 << 2)# RKTypes.h: 1096
 
-RKTextPreferencesWindowSize120x50 = (4 << 2)# RKTypes.h: 1095
+RKTextPreferencesWindowSize120x50 = (4 << 2)# RKTypes.h: 1096
 
-RKTextPreferencesWindowSize120x80 = (5 << 2)# RKTypes.h: 1095
+RKTextPreferencesWindowSize120x80 = (5 << 2)# RKTypes.h: 1096
 
-RKTextPreferencesShowDebuggingMessage = (1 << 7)# RKTypes.h: 1095
+RKTextPreferencesShowDebuggingMessage = (1 << 7)# RKTypes.h: 1096
 
-RKWaveformType = uint32_t# RKTypes.h: 1109
+RKWaveformType = uint32_t# RKTypes.h: 1110
 
-enum_anon_103 = c_int# RKTypes.h: 1110
+enum_anon_103 = c_int# RKTypes.h: 1111
 
-RKWaveformTypeNone = 0# RKTypes.h: 1110
+RKWaveformTypeNone = 0# RKTypes.h: 1111
 
-RKWaveformTypeIsComplex = 1# RKTypes.h: 1110
+RKWaveformTypeIsComplex = 1# RKTypes.h: 1111
 
-RKWaveformTypeSingleTone = (1 << 1)# RKTypes.h: 1110
+RKWaveformTypeSingleTone = (1 << 1)# RKTypes.h: 1111
 
-RKWaveformTypeFrequencyHopping = (1 << 2)# RKTypes.h: 1110
+RKWaveformTypeFrequencyHopping = (1 << 2)# RKTypes.h: 1111
 
-RKWaveformTypeLinearFrequencyModulation = (1 << 3)# RKTypes.h: 1110
+RKWaveformTypeLinearFrequencyModulation = (1 << 3)# RKTypes.h: 1111
 
-RKWaveformTypeTimeFrequencyMultiplexing = (1 << 4)# RKTypes.h: 1110
+RKWaveformTypeTimeFrequencyMultiplexing = (1 << 4)# RKTypes.h: 1111
 
-RKWaveformTypeFromFile = (1 << 5)# RKTypes.h: 1110
+RKWaveformTypeFromFile = (1 << 5)# RKTypes.h: 1111
 
-RKWaveformTypeFlatAnchors = (1 << 6)# RKTypes.h: 1110
+RKWaveformTypeFlatAnchors = (1 << 6)# RKTypes.h: 1111
 
-RKWaveformTypeFrequencyHoppingChirp = (1 << 7)# RKTypes.h: 1110
+RKWaveformTypeFrequencyHoppingChirp = (1 << 7)# RKTypes.h: 1111
 
-RKEventType = uint32_t# RKTypes.h: 1122
+RKEventType = uint32_t# RKTypes.h: 1123
 
-enum_anon_104 = c_int# RKTypes.h: 1123
+enum_anon_104 = c_int# RKTypes.h: 1124
 
-RKEventTypeNull = 0# RKTypes.h: 1123
+RKEventTypeNull = 0# RKTypes.h: 1124
 
-RKEventTypeRaySweepBegin = (RKEventTypeNull + 1)# RKTypes.h: 1123
+RKEventTypeRaySweepBegin = (RKEventTypeNull + 1)# RKTypes.h: 1124
 
-RKEventTypeRaySweepEnd = (RKEventTypeRaySweepBegin + 1)# RKTypes.h: 1123
+RKEventTypeRaySweepEnd = (RKEventTypeRaySweepBegin + 1)# RKTypes.h: 1124
 
-RKFilterType = uint8_t# RKTypes.h: 1129
+RKFilterType = uint8_t# RKTypes.h: 1130
 
-enum_anon_105 = c_int# RKTypes.h: 1130
+enum_anon_105 = c_int# RKTypes.h: 1131
 
-RKFilterTypeNull = 0# RKTypes.h: 1130
+RKFilterTypeNull = 0# RKTypes.h: 1131
 
-RKFilterTypeElliptical1 = (RKFilterTypeNull + 1)# RKTypes.h: 1130
+RKFilterTypeElliptical1 = (RKFilterTypeNull + 1)# RKTypes.h: 1131
 
-RKFilterTypeElliptical2 = (RKFilterTypeElliptical1 + 1)# RKTypes.h: 1130
+RKFilterTypeElliptical2 = (RKFilterTypeElliptical1 + 1)# RKTypes.h: 1131
 
-RKFilterTypeElliptical3 = (RKFilterTypeElliptical2 + 1)# RKTypes.h: 1130
+RKFilterTypeElliptical3 = (RKFilterTypeElliptical2 + 1)# RKTypes.h: 1131
 
-RKFilterTypeElliptical4 = (RKFilterTypeElliptical3 + 1)# RKTypes.h: 1130
+RKFilterTypeElliptical4 = (RKFilterTypeElliptical3 + 1)# RKTypes.h: 1131
 
-RKFilterTypeImpulse = (RKFilterTypeElliptical4 + 1)# RKTypes.h: 1130
+RKFilterTypeImpulse = (RKFilterTypeElliptical4 + 1)# RKTypes.h: 1131
 
-RKFilterTypeCount = (RKFilterTypeImpulse + 1)# RKTypes.h: 1130
+RKFilterTypeCount = (RKFilterTypeImpulse + 1)# RKTypes.h: 1131
 
-RKFilterTypeUserDefined = (RKFilterTypeCount + 1)# RKTypes.h: 1130
+RKFilterTypeUserDefined = (RKFilterTypeCount + 1)# RKTypes.h: 1131
 
-RKFilterTypeTest1 = (RKFilterTypeUserDefined + 1)# RKTypes.h: 1130
+RKFilterTypeTest1 = (RKFilterTypeUserDefined + 1)# RKTypes.h: 1131
 
-RKPedestalInstructType = c_int# RKTypes.h: 1142
+RKPedestalInstructType = c_int# RKTypes.h: 1143
 
-enum_anon_106 = c_int# RKTypes.h: 1143
+enum_anon_106 = c_int# RKTypes.h: 1144
 
-RKPedestalInstructTypeNone = 0# RKTypes.h: 1143
+RKPedestalInstructTypeNone = 0# RKTypes.h: 1144
 
-RKPedestalInstructTypeModeStandby = 1# RKTypes.h: 1143
+RKPedestalInstructTypeModeStandby = 1# RKTypes.h: 1144
 
-RKPedestalInstructTypeModeEnable = 2# RKTypes.h: 1143
+RKPedestalInstructTypeModeEnable = 2# RKTypes.h: 1144
 
-RKPedestalInstructTypeModeDisable = 3# RKTypes.h: 1143
+RKPedestalInstructTypeModeDisable = 3# RKTypes.h: 1144
 
-RKPedestalInstructTypeModeSlew = 4# RKTypes.h: 1143
+RKPedestalInstructTypeModeSlew = 4# RKTypes.h: 1144
 
-RKPedestalInstructTypeModePoint = 5# RKTypes.h: 1143
+RKPedestalInstructTypeModePoint = 5# RKTypes.h: 1144
 
-RKPedestalInstructTypeModeReset = 6# RKTypes.h: 1143
+RKPedestalInstructTypeModeReset = 6# RKTypes.h: 1144
 
-RKPedestalInstructTypeModeTest = 7# RKTypes.h: 1143
+RKPedestalInstructTypeModeTest = 7# RKTypes.h: 1144
 
-RKPedestalInstructTypeModeMask = 0x0F# RKTypes.h: 1143
+RKPedestalInstructTypeModeMask = 0x0F# RKTypes.h: 1144
 
-RKPedestalInstructTypeAxisElevation = 0x10# RKTypes.h: 1143
+RKPedestalInstructTypeAxisElevation = 0x10# RKTypes.h: 1144
 
-RKPedestalInstructTypeAxisAzimuth = 0x20# RKTypes.h: 1143
+RKPedestalInstructTypeAxisAzimuth = 0x20# RKTypes.h: 1144
 
-RKPedestalInstructTypeAxisMask = 0x30# RKTypes.h: 1143
+RKPedestalInstructTypeAxisMask = 0x30# RKTypes.h: 1144
 
-RKRawDataType = uint8_t# RKTypes.h: 1158
+RKRawDataType = uint8_t# RKTypes.h: 1159
 
-enum_anon_107 = c_int# RKTypes.h: 1159
+enum_anon_107 = c_int# RKTypes.h: 1160
 
-RKRawDataTypeNull = 0# RKTypes.h: 1159
+RKRawDataTypeNull = 0# RKTypes.h: 1160
 
-RKRawDataTypeFromTransceiver = (RKRawDataTypeNull + 1)# RKTypes.h: 1159
+RKRawDataTypeFromTransceiver = (RKRawDataTypeNull + 1)# RKTypes.h: 1160
 
-RKRawDataTypeAfterMatchedFilter = (RKRawDataTypeFromTransceiver + 1)# RKTypes.h: 1159
+RKRawDataTypeAfterMatchedFilter = (RKRawDataTypeFromTransceiver + 1)# RKTypes.h: 1160
 
-RKCompressorOption = uint8_t# RKTypes.h: 1165
+RKCompressorOption = uint8_t# RKTypes.h: 1166
 
-enum_anon_108 = c_int# RKTypes.h: 1166
+enum_anon_108 = c_int# RKTypes.h: 1167
 
-RKCompressorOptionRKInt16C = 0# RKTypes.h: 1166
+RKCompressorOptionRKInt16C = 0# RKTypes.h: 1167
 
-RKCompressorOptionRKComplex = 1# RKTypes.h: 1166
+RKCompressorOptionRKComplex = 1# RKTypes.h: 1167
 
-RKCompressorOptionSingleChannel = (1 << 5)# RKTypes.h: 1166
+RKCompressorOptionSingleChannel = (1 << 5)# RKTypes.h: 1167
 
-RadarHubType = uint8_t# RKTypes.h: 1172
+RadarHubType = uint8_t# RKTypes.h: 1173
 
-enum_anon_109 = c_int# RKTypes.h: 1173
+enum_anon_109 = c_int# RKTypes.h: 1174
 
-RKRadarHubTypeHandshake = 1# RKTypes.h: 1173
+RKRadarHubTypeHandshake = 1# RKTypes.h: 1174
 
-RKRadarHubTypeControl = 2# RKTypes.h: 1173
+RKRadarHubTypeControl = 2# RKTypes.h: 1174
 
-RKRadarHubTypeHealth = 3# RKTypes.h: 1173
+RKRadarHubTypeHealth = 3# RKTypes.h: 1174
 
-RKRadarHubTypeReserve4 = 4# RKTypes.h: 1173
+RKRadarHubTypeReserve4 = 4# RKTypes.h: 1174
 
-RKRadarHubTypeScope = 5# RKTypes.h: 1173
+RKRadarHubTypeScope = 5# RKTypes.h: 1174
 
-RKRadarHubTypeResponse = 6# RKTypes.h: 1173
+RKRadarHubTypeResponse = 6# RKTypes.h: 1174
 
-RKRadarHubTypeReserved7 = 7# RKTypes.h: 1173
+RKRadarHubTypeReserved7 = 7# RKTypes.h: 1174
 
-RKRadarHubTypeReserved8 = 8# RKTypes.h: 1173
+RKRadarHubTypeReserved8 = 8# RKTypes.h: 1174
 
-RKRadarHubTypeReserved9 = 9# RKTypes.h: 1173
+RKRadarHubTypeReserved9 = 9# RKTypes.h: 1174
 
-RKRadarHubTypeReserved10 = 10# RKTypes.h: 1173
+RKRadarHubTypeReserved10 = 10# RKTypes.h: 1174
 
-RKRadarHubTypeReserved11 = 11# RKTypes.h: 1173
+RKRadarHubTypeReserved11 = 11# RKTypes.h: 1174
 
-RKRadarHubTypeReserved12 = 12# RKTypes.h: 1173
+RKRadarHubTypeReserved12 = 12# RKTypes.h: 1174
 
-RKRadarHubTypeReserved13 = 13# RKTypes.h: 1173
+RKRadarHubTypeReserved13 = 13# RKTypes.h: 1174
 
-RKRadarHubTypeReserved14 = 14# RKTypes.h: 1173
+RKRadarHubTypeReserved14 = 14# RKTypes.h: 1174
 
-RKRadarHubTypeReserved15 = 15# RKTypes.h: 1173
+RKRadarHubTypeReserved15 = 15# RKTypes.h: 1174
 
-RKRadarHubTypeRadialZ = 16# RKTypes.h: 1173
+RKRadarHubTypeRadialZ = 16# RKTypes.h: 1174
 
-RKRadarHubTypeRadialV = 17# RKTypes.h: 1173
+RKRadarHubTypeRadialV = 17# RKTypes.h: 1174
 
-RKRadarHubTypeRadialW = 18# RKTypes.h: 1173
+RKRadarHubTypeRadialW = 18# RKTypes.h: 1174
 
-RKRadarHubTypeRadialD = 19# RKTypes.h: 1173
+RKRadarHubTypeRadialD = 19# RKTypes.h: 1174
 
-RKRadarHubTypeRadialP = 20# RKTypes.h: 1173
+RKRadarHubTypeRadialP = 20# RKTypes.h: 1174
 
-RKRadarHubTypeRadialR = 21# RKTypes.h: 1173
+RKRadarHubTypeRadialR = 21# RKTypes.h: 1174
 
-RKWriterOption = uint32_t# RKTypes.h: 1197
+RKWriterOption = uint32_t# RKTypes.h: 1198
 
-enum_anon_110 = c_int# RKTypes.h: 1198
+enum_anon_110 = c_int# RKTypes.h: 1199
 
-RKWriterOptionNone = 0# RKTypes.h: 1198
+RKWriterOptionNone = 0# RKTypes.h: 1199
 
-RKWriterOptionPackPosition = 1# RKTypes.h: 1198
+RKWriterOptionPackPosition = 1# RKTypes.h: 1199
 
-RKWriterOptionDeflateFields = (1 << 1)# RKTypes.h: 1198
+RKWriterOptionDeflateFields = (1 << 1)# RKTypes.h: 1199
 
-RKWriterOptionStringVariables = (1 << 2)# RKTypes.h: 1198
+RKWriterOptionStringVariables = (1 << 2)# RKTypes.h: 1199
 
-RKMomentMethod = uint8_t# RKTypes.h: 1205
+RKMomentMethod = uint8_t# RKTypes.h: 1206
 
-enum_anon_111 = c_int# RKTypes.h: 1206
+enum_anon_111 = c_int# RKTypes.h: 1207
 
-RKMomentMethodNone = 0# RKTypes.h: 1206
+RKMomentMethodNone = 0# RKTypes.h: 1207
 
-RKMomentMethodPulsePair = (RKMomentMethodNone + 1)# RKTypes.h: 1206
+RKMomentMethodPulsePair = (RKMomentMethodNone + 1)# RKTypes.h: 1207
 
-RKMomentMethodPulsePairHop = (RKMomentMethodPulsePair + 1)# RKTypes.h: 1206
+RKMomentMethodPulsePairHop = (RKMomentMethodPulsePair + 1)# RKTypes.h: 1207
 
-RKMomentMethodPulsePairATSR = (RKMomentMethodPulsePairHop + 1)# RKTypes.h: 1206
+RKMomentMethodPulsePairATSR = (RKMomentMethodPulsePairHop + 1)# RKTypes.h: 1207
 
-RKMomentMethodMultiLag2 = (RKMomentMethodPulsePairATSR + 1)# RKTypes.h: 1206
+RKMomentMethodMultiLag2 = (RKMomentMethodPulsePairATSR + 1)# RKTypes.h: 1207
 
-RKMomentMethodMultiLag3 = (RKMomentMethodMultiLag2 + 1)# RKTypes.h: 1206
+RKMomentMethodMultiLag3 = (RKMomentMethodMultiLag2 + 1)# RKTypes.h: 1207
 
-RKMomentMethodMultiLag4 = (RKMomentMethodMultiLag3 + 1)# RKTypes.h: 1206
+RKMomentMethodMultiLag4 = (RKMomentMethodMultiLag3 + 1)# RKTypes.h: 1207
 
-RKMomentMethodSpectralMoment = (RKMomentMethodMultiLag4 + 1)# RKTypes.h: 1206
+RKMomentMethodSpectralMoment = (RKMomentMethodMultiLag4 + 1)# RKTypes.h: 1207
 
-RKMomentMethodUserDefined = (RKMomentMethodSpectralMoment + 1)# RKTypes.h: 1206
+RKMomentMethodUserDefined = (RKMomentMethodSpectralMoment + 1)# RKTypes.h: 1207
 
-RKWindowType = c_int# RKTypes.h: 1218
+RKWindowType = c_int# RKTypes.h: 1219
 
-enum_anon_112 = c_int# RKTypes.h: 1219
+enum_anon_112 = c_int# RKTypes.h: 1220
 
-RKWindowTypeBoxCar = 0# RKTypes.h: 1219
+RKWindowTypeBoxCar = 0# RKTypes.h: 1220
 
-RKWindowTypeHann = (RKWindowTypeBoxCar + 1)# RKTypes.h: 1219
+RKWindowTypeHann = (RKWindowTypeBoxCar + 1)# RKTypes.h: 1220
 
-RKWindowTypeHamming = (RKWindowTypeHann + 1)# RKTypes.h: 1219
+RKWindowTypeHamming = (RKWindowTypeHann + 1)# RKTypes.h: 1220
 
-RKWindowTypeBlackman = (RKWindowTypeHamming + 1)# RKTypes.h: 1219
+RKWindowTypeBlackman = (RKWindowTypeHamming + 1)# RKTypes.h: 1220
 
-RKWindowTypeBlackmanHarris = (RKWindowTypeBlackman + 1)# RKTypes.h: 1219
+RKWindowTypeBlackmanHarris = (RKWindowTypeBlackman + 1)# RKTypes.h: 1220
 
-RKWindowTypeNuttall = (RKWindowTypeBlackmanHarris + 1)# RKTypes.h: 1219
+RKWindowTypeNuttall = (RKWindowTypeBlackmanHarris + 1)# RKTypes.h: 1220
 
-RKWindowTypeFlattop = (RKWindowTypeNuttall + 1)# RKTypes.h: 1219
+RKWindowTypeFlattop = (RKWindowTypeNuttall + 1)# RKTypes.h: 1220
 
-RKWindowTypeKaiser = (RKWindowTypeFlattop + 1)# RKTypes.h: 1219
+RKWindowTypeKaiser = (RKWindowTypeFlattop + 1)# RKTypes.h: 1220
 
-RKWindowTypeTukey = (RKWindowTypeKaiser + 1)# RKTypes.h: 1219
+RKWindowTypeTukey = (RKWindowTypeKaiser + 1)# RKTypes.h: 1220
 
-RKWindowTypeTrapezoid = (RKWindowTypeTukey + 1)# RKTypes.h: 1219
+RKWindowTypeTrapezoid = (RKWindowTypeTukey + 1)# RKTypes.h: 1220
 
-# RKTypes.h: 1233
+# RKTypes.h: 1234
 class struct_anon_113(Structure):
     pass
 
@@ -3094,7 +3096,7 @@ struct_anon_113._fields_ = [
     ('gateCount', uint16_t),
 ]
 
-# RKTypes.h: 1245
+# RKTypes.h: 1246
 class union_rk_radarhub_ray_header(Union):
     pass
 
@@ -3111,9 +3113,9 @@ union_rk_radarhub_ray_header._fields_ = [
     ('bytes', RKByte * int(16)),
 ]
 
-RKRadarHubRayHeader = union_rk_radarhub_ray_header# RKTypes.h: 1245
+RKRadarHubRayHeader = union_rk_radarhub_ray_header# RKTypes.h: 1246
 
-# RKTypes.h: 1248
+# RKTypes.h: 1249
 class struct_anon_114(Structure):
     pass
 
@@ -3127,7 +3129,7 @@ struct_anon_114._fields_ = [
     ('data', RKByte * int(262144)),
 ]
 
-# RKTypes.h: 1253
+# RKTypes.h: 1254
 class union_rk_radarhub_ray(Union):
     pass
 
@@ -3144,9 +3146,9 @@ union_rk_radarhub_ray._fields_ = [
     ('bytes', POINTER(RKByte)),
 ]
 
-RKRadarHubRay = union_rk_radarhub_ray# RKTypes.h: 1253
+RKRadarHubRay = union_rk_radarhub_ray# RKTypes.h: 1254
 
-# RKTypes.h: 1296
+# RKTypes.h: 1297
 class struct_rk_radar_desc(Structure):
     pass
 
@@ -3226,9 +3228,9 @@ struct_rk_radar_desc._fields_ = [
     ('dataPath', c_char * int(768)),
 ]
 
-RKRadarDesc = struct_rk_radar_desc# RKTypes.h: 1296
+RKRadarDesc = struct_rk_radar_desc# RKTypes.h: 1297
 
-# RKTypes.h: 1309
+# RKTypes.h: 1310
 class struct_rk_waveform(Structure):
     pass
 
@@ -3258,9 +3260,9 @@ struct_rk_waveform._fields_ = [
     ('iSamples', POINTER(RKInt16C) * int(22)),
 ]
 
-RKWaveform = struct_rk_waveform# RKTypes.h: 1309
+RKWaveform = struct_rk_waveform# RKTypes.h: 1310
 
-# RKTypes.h: 1312
+# RKTypes.h: 1313
 class struct_anon_115(Structure):
     pass
 
@@ -3284,7 +3286,7 @@ struct_anon_115._fields_ = [
     ('filterCounts', uint8_t * int(22)),
 ]
 
-# RKTypes.h: 1322
+# RKTypes.h: 1323
 class union_rk_wave_file_header(Union):
     pass
 
@@ -3301,9 +3303,9 @@ union_rk_wave_file_header._fields_ = [
     ('bytes', c_char * int(512)),
 ]
 
-RKWaveFileGlobalHeader = union_rk_wave_file_header# RKTypes.h: 1322
+RKWaveFileGlobalHeader = union_rk_wave_file_header# RKTypes.h: 1323
 
-# RKTypes.h: 1331
+# RKTypes.h: 1332
 class struct_rk_waveform_cal(Structure):
     pass
 
@@ -3325,9 +3327,9 @@ struct_rk_waveform_cal._fields_ = [
     ('PCal', RKFloat * int(8)),
 ]
 
-RKWaveformCalibration = struct_rk_waveform_cal# RKTypes.h: 1331
+RKWaveformCalibration = struct_rk_waveform_cal# RKTypes.h: 1332
 
-# RKTypes.h: 1338
+# RKTypes.h: 1339
 class struct_rk_waveform_response(Structure):
     pass
 
@@ -3345,9 +3347,9 @@ struct_rk_waveform_response._fields_ = [
     ('phaseResponse', POINTER(POINTER(RKFloat))),
 ]
 
-RKWaveformResponse = struct_rk_waveform_response# RKTypes.h: 1338
+RKWaveformResponse = struct_rk_waveform_response# RKTypes.h: 1339
 
-# RKTypes.h: 1344
+# RKTypes.h: 1345
 class struct_anon_116(Structure):
     pass
 
@@ -3417,7 +3419,7 @@ struct_anon_116._fields_ = [
     ('vcpDefinition', c_char * int(480)),
 ]
 
-# RKTypes.h: 1377
+# RKTypes.h: 1378
 class union_rk_config(Union):
     pass
 
@@ -3434,9 +3436,9 @@ union_rk_config._fields_ = [
     ('bytes', RKByte * int(1024)),
 ]
 
-RKConfig = union_rk_config# RKTypes.h: 1377
+RKConfig = union_rk_config# RKTypes.h: 1378
 
-# RKTypes.h: 1383
+# RKTypes.h: 1384
 class struct_anon_117(Structure):
     pass
 
@@ -3456,7 +3458,7 @@ struct_anon_117._fields_ = [
     ('string', c_char * int(4096)),
 ]
 
-# RKTypes.h: 1391
+# RKTypes.h: 1392
 class union_rk_health(Union):
     pass
 
@@ -3473,9 +3475,9 @@ union_rk_health._fields_ = [
     ('bytes', POINTER(RKByte)),
 ]
 
-RKHealth = union_rk_health# RKTypes.h: 1391
+RKHealth = union_rk_health# RKTypes.h: 1392
 
-# RKTypes.h: 1400
+# RKTypes.h: 1401
 class struct_rk_nodal_health(Structure):
     pass
 
@@ -3491,9 +3493,9 @@ struct_rk_nodal_health._fields_ = [
     ('active', c_bool),
 ]
 
-RKNodalHealth = struct_rk_nodal_health# RKTypes.h: 1400
+RKNodalHealth = struct_rk_nodal_health# RKTypes.h: 1401
 
-# RKTypes.h: 1406
+# RKTypes.h: 1407
 class struct_anon_118(Structure):
     pass
 
@@ -3557,7 +3559,7 @@ struct_anon_118._fields_ = [
     ('sweepIndex', uint32_t),
 ]
 
-# RKTypes.h: 1436
+# RKTypes.h: 1437
 class union_rk_position(Union):
     pass
 
@@ -3574,9 +3576,9 @@ union_rk_position._fields_ = [
     ('bytes', RKByte * int(128)),
 ]
 
-RKPosition = union_rk_position# RKTypes.h: 1436
+RKPosition = union_rk_position# RKTypes.h: 1437
 
-# RKTypes.h: 1443
+# RKTypes.h: 1444
 class struct_rk_scan_action(Structure):
     pass
 
@@ -3594,9 +3596,9 @@ struct_rk_scan_action._fields_ = [
     ('sweepAzimuth', c_float),
 ]
 
-RKScanAction = struct_rk_scan_action# RKTypes.h: 1443
+RKScanAction = struct_rk_scan_action# RKTypes.h: 1444
 
-# RKTypes.h: 1446
+# RKTypes.h: 1447
 class struct_anon_119(Structure):
     pass
 
@@ -3650,7 +3652,7 @@ struct_anon_119._fields_ = [
     ('compressorDataType', RKCompressorOption),
 ]
 
-# RKTypes.h: 1471
+# RKTypes.h: 1472
 class union_rk_pulse_header(Union):
     pass
 
@@ -3667,9 +3669,9 @@ union_rk_pulse_header._fields_ = [
     ('bytes', RKByte * int(192)),
 ]
 
-RKPulseHeader = union_rk_pulse_header# RKTypes.h: 1471
+RKPulseHeader = union_rk_pulse_header# RKTypes.h: 1472
 
-# RKTypes.h: 1481
+# RKTypes.h: 1482
 class struct_rk_pulse_parameters(Structure):
     pass
 
@@ -3687,9 +3689,9 @@ struct_rk_pulse_parameters._fields_ = [
     ('planSizes', (uint32_t * int(8)) * int(2)),
 ]
 
-RKPulseParameters = struct_rk_pulse_parameters# RKTypes.h: 1481
+RKPulseParameters = struct_rk_pulse_parameters# RKTypes.h: 1482
 
-# RKTypes.h: 1490
+# RKTypes.h: 1491
 class struct_anon_120(Structure):
     pass
 
@@ -3703,7 +3705,7 @@ struct_anon_120._fields_ = [
     ('parameters', RKPulseParameters),
 ]
 
-# RKTypes.h: 1489
+# RKTypes.h: 1490
 class union_anon_121(Union):
     pass
 
@@ -3720,7 +3722,7 @@ union_anon_121._fields_ = [
     ('headerBytes', RKByte * int(384)),
 ]
 
-# RKTypes.h: 1497
+# RKTypes.h: 1498
 class struct_rk_pulse(Structure):
     pass
 
@@ -3737,9 +3739,9 @@ struct_rk_pulse._fields_ = [
     ('data', RKByte * int(0)),
 ]
 
-RKPulse = struct_rk_pulse# RKTypes.h: 1497
+RKPulse = struct_rk_pulse# RKTypes.h: 1498
 
-# RKTypes.h: 1529
+# RKTypes.h: 1530
 class struct_rk_ray_header(Structure):
     pass
 
@@ -3801,9 +3803,9 @@ struct_rk_ray_header._fields_ = [
     ('reserved3', uint8_t),
 ]
 
-RKRayHeader = struct_rk_ray_header# RKTypes.h: 1529
+RKRayHeader = struct_rk_ray_header# RKTypes.h: 1530
 
-# RKTypes.h: 1537
+# RKTypes.h: 1538
 class union_anon_122(Union):
     pass
 
@@ -3817,7 +3819,7 @@ union_anon_122._fields_ = [
     ('headerBytes', RKByte * int(128)),
 ]
 
-# RKTypes.h: 1542
+# RKTypes.h: 1543
 class struct_rk_ray(Structure):
     pass
 
@@ -3834,9 +3836,9 @@ struct_rk_ray._fields_ = [
     ('data', RKByte * int(0)),
 ]
 
-RKRay = struct_rk_ray# RKTypes.h: 1542
+RKRay = struct_rk_ray# RKTypes.h: 1543
 
-# RKTypes.h: 1562
+# RKTypes.h: 1563
 class struct_rk_sweep_header(Structure):
     pass
 
@@ -3874,9 +3876,9 @@ struct_rk_sweep_header._fields_ = [
     ('filename', c_char * int((1024 - 80))),
 ]
 
-RKSweepHeader = struct_rk_sweep_header# RKTypes.h: 1562
+RKSweepHeader = struct_rk_sweep_header# RKTypes.h: 1563
 
-# RKTypes.h: 1571
+# RKTypes.h: 1572
 class struct_rk_sweep(Structure):
     pass
 
@@ -3892,9 +3894,9 @@ struct_rk_sweep._fields_ = [
     ('rays', POINTER(RKRay) * int(1500)),
 ]
 
-RKSweep = struct_rk_sweep# RKTypes.h: 1571
+RKSweep = struct_rk_sweep# RKTypes.h: 1572
 
-# RKTypes.h: 1574
+# RKTypes.h: 1575
 class struct_anon_123(Structure):
     pass
 
@@ -3916,7 +3918,7 @@ struct_anon_123._fields_ = [
     ('config', RKConfig),
 ]
 
-# RKTypes.h: 1583
+# RKTypes.h: 1584
 class union_rk_file_header(Union):
     pass
 
@@ -3933,9 +3935,9 @@ union_rk_file_header._fields_ = [
     ('bytes', RKByte * int(4096)),
 ]
 
-RKFileHeader = union_rk_file_header# RKTypes.h: 1583
+RKFileHeader = union_rk_file_header# RKTypes.h: 1584
 
-# RKTypes.h: 1597
+# RKTypes.h: 1598
 class struct_rk_preferene_object(Structure):
     pass
 
@@ -3961,9 +3963,9 @@ struct_rk_preferene_object._fields_ = [
     ('boolValues', c_bool * int(4)),
 ]
 
-RKPreferenceObject = struct_rk_preferene_object# RKTypes.h: 1597
+RKPreferenceObject = struct_rk_preferene_object# RKTypes.h: 1598
 
-# RKTypes.h: 1608
+# RKTypes.h: 1609
 class struct_rk_control(Structure):
     pass
 
@@ -3983,9 +3985,9 @@ struct_rk_control._fields_ = [
     ('command', c_char * int(512)),
 ]
 
-RKControl = struct_rk_control# RKTypes.h: 1608
+RKControl = struct_rk_control# RKTypes.h: 1609
 
-# RKTypes.h: 1632
+# RKTypes.h: 1633
 class struct_rk_status(Structure):
     pass
 
@@ -4027,9 +4029,9 @@ struct_rk_status._fields_ = [
     ('recorderLag', uint8_t),
 ]
 
-RKStatus = struct_rk_status# RKTypes.h: 1632
+RKStatus = struct_rk_status# RKTypes.h: 1633
 
-# RKTypes.h: 1646
+# RKTypes.h: 1647
 class struct_rk_simple_engine(Structure):
     pass
 
@@ -4051,9 +4053,9 @@ struct_rk_simple_engine._fields_ = [
     ('userResource', POINTER(None)),
 ]
 
-RKSimpleEngine = struct_rk_simple_engine# RKTypes.h: 1646
+RKSimpleEngine = struct_rk_simple_engine# RKTypes.h: 1647
 
-# RKTypes.h: 1660
+# RKTypes.h: 1661
 class struct_rk_file_monitor(Structure):
     pass
 
@@ -4079,9 +4081,9 @@ struct_rk_file_monitor._fields_ = [
     ('userResource', POINTER(None)),
 ]
 
-RKFileMonitor = struct_rk_file_monitor# RKTypes.h: 1660
+RKFileMonitor = struct_rk_file_monitor# RKTypes.h: 1661
 
-# RKTypes.h: 1667
+# RKTypes.h: 1668
 class struct_anon_124(Structure):
     pass
 
@@ -4123,7 +4125,7 @@ struct_anon_124._fields_ = [
     ('cfOffset', c_float),
 ]
 
-# RKTypes.h: 1686
+# RKTypes.h: 1687
 class union_rk_product_desc(Union):
     pass
 
@@ -4140,9 +4142,9 @@ union_rk_product_desc._fields_ = [
     ('bytes', RKByte * int(1024)),
 ]
 
-RKProductDesc = union_rk_product_desc# RKTypes.h: 1686
+RKProductDesc = union_rk_product_desc# RKTypes.h: 1687
 
-# RKTypes.h: 1689
+# RKTypes.h: 1690
 class struct_anon_125(Structure):
     pass
 
@@ -4218,7 +4220,7 @@ struct_anon_125._fields_ = [
     ('suggestedFilename', c_char * int(1024)),
 ]
 
-# RKTypes.h: 1725
+# RKTypes.h: 1726
 class union_rk_product_header(Union):
     pass
 
@@ -4235,9 +4237,9 @@ union_rk_product_header._fields_ = [
     ('bytes', RKByte * int(2048)),
 ]
 
-RKProductHeader = union_rk_product_header# RKTypes.h: 1725
+RKProductHeader = union_rk_product_header# RKTypes.h: 1726
 
-# RKTypes.h: 1742
+# RKTypes.h: 1743
 class struct_rk_product(Structure):
     pass
 
@@ -4275,9 +4277,9 @@ struct_rk_product._fields_ = [
     ('data', POINTER(RKFloat)),
 ]
 
-RKProduct = struct_rk_product# RKTypes.h: 1742
+RKProduct = struct_rk_product# RKTypes.h: 1743
 
-# RKTypes.h: 1747
+# RKTypes.h: 1748
 class struct_rk_product_collection(Structure):
     pass
 
@@ -4291,9 +4293,9 @@ struct_rk_product_collection._fields_ = [
     ('products', POINTER(RKProduct)),
 ]
 
-RKProductCollection = struct_rk_product_collection# RKTypes.h: 1747
+RKProductCollection = struct_rk_product_collection# RKTypes.h: 1748
 
-# RKTypes.h: 1756
+# RKTypes.h: 1757
 class struct_rk_iir_filter(Structure):
     pass
 
@@ -4315,9 +4317,9 @@ struct_rk_iir_filter._fields_ = [
     ('A', RKComplex * int(8)),
 ]
 
-RKIIRFilter = struct_rk_iir_filter# RKTypes.h: 1756
+RKIIRFilter = struct_rk_iir_filter# RKTypes.h: 1757
 
-# RKTypes.h: 1762
+# RKTypes.h: 1763
 class struct_rk_task(Structure):
     pass
 
@@ -4333,9 +4335,9 @@ struct_rk_task._fields_ = [
     ('endingEvent', RKEventType),
 ]
 
-RKTask = struct_rk_task# RKTypes.h: 1762
+RKTask = struct_rk_task# RKTypes.h: 1763
 
-# RKTypes.h: 1774
+# RKTypes.h: 1775
 class struct_rk_command_queue(Structure):
     pass
 
@@ -4363,7 +4365,7 @@ struct_rk_command_queue._fields_ = [
     ('toc', uint32_t),
 ]
 
-RKCommandQueue = struct_rk_command_queue# RKTypes.h: 1774
+RKCommandQueue = struct_rk_command_queue# RKTypes.h: 1775
 
 sa_family_t = c_ushort# /usr/include/x86_64-linux-gnu/bits/sockaddr.h: 28
 
@@ -9977,81 +9979,81 @@ rk_complex = struct_rk_complex# RKTypes.h: 236
 
 rk_iqz = struct_rk_iqz# RKTypes.h: 244
 
-rk_modulo_path = struct_rk_modulo_path# RKTypes.h: 254
+rk_modulo_path = struct_rk_modulo_path# RKTypes.h: 255
 
-rk_four_byte = union_rk_four_byte# RKTypes.h: 268
+rk_four_byte = union_rk_four_byte# RKTypes.h: 269
 
-rk_half_float_t = union_rk_half_float_t# RKTypes.h: 281
+rk_half_float_t = union_rk_half_float_t# RKTypes.h: 282
 
-rk_single_float_t = union_rk_single_float_t# RKTypes.h: 295
+rk_single_float_t = union_rk_single_float_t# RKTypes.h: 296
 
-rk_double_float_t = union_rk_double_float_t# RKTypes.h: 309
+rk_double_float_t = union_rk_double_float_t# RKTypes.h: 310
 
-rk_filter_anchor = union_rk_filter_anchor# RKTypes.h: 327
+rk_filter_anchor = union_rk_filter_anchor# RKTypes.h: 328
 
-rk_radarhub_ray_header = union_rk_radarhub_ray_header# RKTypes.h: 1245
+rk_radarhub_ray_header = union_rk_radarhub_ray_header# RKTypes.h: 1246
 
-rk_radarhub_ray = union_rk_radarhub_ray# RKTypes.h: 1253
+rk_radarhub_ray = union_rk_radarhub_ray# RKTypes.h: 1254
 
-rk_radar_desc = struct_rk_radar_desc# RKTypes.h: 1296
+rk_radar_desc = struct_rk_radar_desc# RKTypes.h: 1297
 
-rk_waveform = struct_rk_waveform# RKTypes.h: 1309
+rk_waveform = struct_rk_waveform# RKTypes.h: 1310
 
-rk_wave_file_header = union_rk_wave_file_header# RKTypes.h: 1322
+rk_wave_file_header = union_rk_wave_file_header# RKTypes.h: 1323
 
-rk_waveform_cal = struct_rk_waveform_cal# RKTypes.h: 1331
+rk_waveform_cal = struct_rk_waveform_cal# RKTypes.h: 1332
 
-rk_waveform_response = struct_rk_waveform_response# RKTypes.h: 1338
+rk_waveform_response = struct_rk_waveform_response# RKTypes.h: 1339
 
-rk_config = union_rk_config# RKTypes.h: 1377
+rk_config = union_rk_config# RKTypes.h: 1378
 
-rk_health = union_rk_health# RKTypes.h: 1391
+rk_health = union_rk_health# RKTypes.h: 1392
 
-rk_nodal_health = struct_rk_nodal_health# RKTypes.h: 1400
+rk_nodal_health = struct_rk_nodal_health# RKTypes.h: 1401
 
-rk_position = union_rk_position# RKTypes.h: 1436
+rk_position = union_rk_position# RKTypes.h: 1437
 
-rk_scan_action = struct_rk_scan_action# RKTypes.h: 1443
+rk_scan_action = struct_rk_scan_action# RKTypes.h: 1444
 
-rk_pulse_header = union_rk_pulse_header# RKTypes.h: 1471
+rk_pulse_header = union_rk_pulse_header# RKTypes.h: 1472
 
-rk_pulse_parameters = struct_rk_pulse_parameters# RKTypes.h: 1481
+rk_pulse_parameters = struct_rk_pulse_parameters# RKTypes.h: 1482
 
-rk_pulse = struct_rk_pulse# RKTypes.h: 1497
+rk_pulse = struct_rk_pulse# RKTypes.h: 1498
 
-rk_ray_header = struct_rk_ray_header# RKTypes.h: 1529
+rk_ray_header = struct_rk_ray_header# RKTypes.h: 1530
 
-rk_ray = struct_rk_ray# RKTypes.h: 1542
+rk_ray = struct_rk_ray# RKTypes.h: 1543
 
-rk_sweep_header = struct_rk_sweep_header# RKTypes.h: 1562
+rk_sweep_header = struct_rk_sweep_header# RKTypes.h: 1563
 
-rk_sweep = struct_rk_sweep# RKTypes.h: 1571
+rk_sweep = struct_rk_sweep# RKTypes.h: 1572
 
-rk_file_header = union_rk_file_header# RKTypes.h: 1583
+rk_file_header = union_rk_file_header# RKTypes.h: 1584
 
-rk_preferene_object = struct_rk_preferene_object# RKTypes.h: 1597
+rk_preferene_object = struct_rk_preferene_object# RKTypes.h: 1598
 
-rk_control = struct_rk_control# RKTypes.h: 1608
+rk_control = struct_rk_control# RKTypes.h: 1609
 
-rk_status = struct_rk_status# RKTypes.h: 1632
+rk_status = struct_rk_status# RKTypes.h: 1633
 
-rk_simple_engine = struct_rk_simple_engine# RKTypes.h: 1646
+rk_simple_engine = struct_rk_simple_engine# RKTypes.h: 1647
 
-rk_file_monitor = struct_rk_file_monitor# RKTypes.h: 1660
+rk_file_monitor = struct_rk_file_monitor# RKTypes.h: 1661
 
-rk_product_desc = union_rk_product_desc# RKTypes.h: 1686
+rk_product_desc = union_rk_product_desc# RKTypes.h: 1687
 
-rk_product_header = union_rk_product_header# RKTypes.h: 1725
+rk_product_header = union_rk_product_header# RKTypes.h: 1726
 
-rk_product = struct_rk_product# RKTypes.h: 1742
+rk_product = struct_rk_product# RKTypes.h: 1743
 
-rk_product_collection = struct_rk_product_collection# RKTypes.h: 1747
+rk_product_collection = struct_rk_product_collection# RKTypes.h: 1748
 
-rk_iir_filter = struct_rk_iir_filter# RKTypes.h: 1756
+rk_iir_filter = struct_rk_iir_filter# RKTypes.h: 1757
 
-rk_task = struct_rk_task# RKTypes.h: 1762
+rk_task = struct_rk_task# RKTypes.h: 1763
 
-rk_command_queue = struct_rk_command_queue# RKTypes.h: 1774
+rk_command_queue = struct_rk_command_queue# RKTypes.h: 1775
 
 RKGlobalParameterStruct = struct_RKGlobalParameterStruct# RKFoundation.h: 94
 
