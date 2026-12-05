@@ -158,8 +158,6 @@ static void zeroOutRay(RKRay *ray) {
     memset(u, 0, RKProductIndexCount * sizeof(uint8_t));
 }
 
-// Mark count pulses, starting at slot origin, which should hold the pulse with the given identity, as used for
-// moments. A slot that no longer holds the expected pulse has been recycled by the producer and is left alone.
 static void releasePulses(RKMomentEngine *engine, uint32_t origin, const RKIdentifier identifier, uint32_t count) {
     const uint32_t depth = engine->radarDescription->pulseBufferDepth;
     if (count > depth) {
@@ -174,9 +172,7 @@ static void releasePulses(RKMomentEngine *engine, uint32_t origin, const RKIdent
     }
 }
 
-// Drop the backlog when an overflow is projected: release the pulses gathered so far for the j-th ray (up to and
-// including slot k) and cancel the posted rays that have not finished, releasing their pulses too. Workers that
-// already picked up a cancelled ray detect it through the identity check and do not touch recycled slots.
+// Drop the backlog when an overflow is projected
 static void dropBacklog(RKMomentEngine *engine, const uint32_t j, const uint32_t k) {
     const uint32_t depth = engine->radarDescription->pulseBufferDepth;
     RKModuloPath *path = &engine->momentSource[j];
