@@ -58,6 +58,15 @@ static void *pulseRecorder(void *in) {
     size_t pulseCount = 0;
     uint64_t cacheFlushCount = 0;
 
+    // Identity tracking: pulse->header.i increases by one per pulse, so it tells whether slot k still holds the
+    // pulse we expect, or whether the producer has recycled it (overrun) before it could be recorded
+    RKIdentifier expected = 0;
+    RKIdentifier recorded = 0;
+    RKIdentifier identifier;
+    bool synced = false;
+    bool lost;
+    uint64_t dropCount = 0;
+
     char *filename = engine->filename;
 
     RKFileHeader *fileHeader = RKFileHeaderInit();
@@ -103,9 +112,18 @@ static void *pulseRecorder(void *in) {
         }
         engine->state ^= RKEngineStateSleep1;
         engine->state |= RKEngineStateSleep2;
-        // Wait until the pulse is completely processed
+        // Wait until the pulse is completely processed, or until the producer recycles the slot: it is either cleared
+        // ahead of reuse (vacant while far behind the producer) or already refilled with a newer pulse
+        lost = false;
         while (!(pulse->header.s & RKPulseStatusUsedForMoments) && engine->state & RKEngineStateWantActive) {
             usleep(10000);
+            if (synced) {
+                engine->lag = fmodf(((float)*engine->pulseIndex + engine->radarDescription->pulseBufferDepth - k) / engine->radarDescription->pulseBufferDepth, 1.0f);
+                if (pulse->header.i != expected || (pulse->header.s == RKPulseStatusVacant && engine->lag > 0.5f)) {
+                    lost = true;
+                    break;
+                }
+            }
             if (++s % 100 == 0 && engine->verbose > 1) {
                 RKLog("%s sleep 2/%.1f s   k = %d   pulseIndex = %d   header.s = 0x%02x\n",
                       engine->name, (float)s * 0.01f, k, *engine->pulseIndex, pulse->header.s);
@@ -117,6 +135,18 @@ static void *pulseRecorder(void *in) {
             break;
         }
 
+        // The pulse at slot k is gone. If the slot was cleared, move on to the next one; if it has been refilled with
+        // a newer pulse, take it from there. The gap is accounted for when the next pulse is recorded.
+        if (lost) {
+            if (pulse->header.i == expected) {
+                expected++;
+                k = RKNextModuloS(k, engine->radarDescription->pulseBufferDepth);
+            } else {
+                expected = pulse->header.i;
+            }
+            continue;
+        }
+
         // Lag of the engine
         engine->lag = fmodf(((float)*engine->pulseIndex + engine->radarDescription->pulseBufferDepth - k) / engine->radarDescription->pulseBufferDepth, 1.0f);
         if (!isfinite(engine->lag)) {
@@ -125,6 +155,36 @@ static void *pulseRecorder(void *in) {
                   *engine->pulseIndex, engine->radarDescription->pulseBufferDepth, k,
                   *engine->pulseIndex + engine->radarDescription->pulseBufferDepth - k, engine->lag);
         }
+
+        identifier = pulse->header.i;
+        expected = identifier + 1;
+
+        // A pulse released without going through the full processing chain is not worth recording
+        if ((pulse->header.s & RKPulseStatusReadyForMomentEngine) != RKPulseStatusReadyForMomentEngine) {
+            if (engine->verbose > 1) {
+                RKLog("%s Skipped an incomplete pulse.   k = %d   s = 0x%x\n", engine->name, k, pulse->header.s);
+            }
+            k = RKNextModuloS(k, engine->radarDescription->pulseBufferDepth);
+            continue;
+        }
+
+        // Report a gap since the last recorded pulse, a single line per event
+        if (synced && identifier != recorded + 1) {
+            if (identifier > recorded) {
+                dropCount += identifier - recorded - 1;
+                RKLog("%s Warning. Overrun. Dropped %s pulse%s   (%s total)   k = %d   pulseIndex = %d\n",
+                      engine->name,
+                      RKUIntegerToCommaStyleString(identifier - recorded - 1), identifier - recorded - 1 > 1 ? "s" : "",
+                      RKUIntegerToCommaStyleString(dropCount), k, *engine->pulseIndex);
+            } else {
+                RKLog("%s Warning. Pulse identity went backward.   %llu -> %llu   k = %d\n",
+                      engine->name, (unsigned long long)recorded, (unsigned long long)identifier, k);
+            }
+            // Cached pulses are no longer contiguous with the following ones
+            pulseCount = 0;
+        }
+        recorded = identifier;
+        synced = true;
 
         // Consider we are writing to a file at this point
         engine->state |= RKEngineStateWritingFile;
@@ -236,15 +296,12 @@ static void *pulseRecorder(void *in) {
             i = k;
             while (pulseCount > 0) {
                 pulseCount--;
-                i = RKPreviousModuloS(i, engine->radarDescription->pulseBufferDepth);
                 pulse = RKGetPulseFromBuffer(engine->pulseBuffer, i);
-                if (pulse->header.s != RKPulseStatusVacant) {
-                    if (!(pulse->header.s & RKPulseStatusInspected)) {
-                        RKLog("%s Warning. Pulse has not been inspected.   i = %d   0x%x\n", engine->name, i, pulse->header.s);
-                    }
+                if (pulse->header.i == identifier) {
                     pulse->header.s |= RKPulseStatusRecorded;
-                    // pulse->header.s |= RKPulseStatusInspected | RKPulseStatusRingInspected | RKPulseStatusRecorded;
                 }
+                identifier--;
+                i = RKPreviousModuloS(i, engine->radarDescription->pulseBufferDepth);
             }
         }
 

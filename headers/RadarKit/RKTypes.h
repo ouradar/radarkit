@@ -251,6 +251,7 @@ typedef struct rk_modulo_path {
     uint32_t      length;
     uint32_t      modulo;
     uint32_t      planIndex;
+    RKIdentifier  identifier;                                                  // Expected pulse identity (header.i) at origin
 } RKModuloPath;
 
 //
