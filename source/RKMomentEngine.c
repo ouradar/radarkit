@@ -158,6 +158,40 @@ static void zeroOutRay(RKRay *ray) {
     memset(u, 0, RKProductIndexCount * sizeof(uint8_t));
 }
 
+static void releasePulses(RKMomentEngine *engine, uint32_t origin, const RKIdentifier identifier, uint32_t count) {
+    const uint32_t depth = engine->radarDescription->pulseBufferDepth;
+    if (count > depth) {
+        count = depth;
+    }
+    for (uint32_t n = 0; n < count; n++) {
+        RKPulse *pulse = RKGetPulseFromBuffer(engine->pulseBuffer, origin);
+        if (pulse->header.i == identifier + n) {
+            pulse->header.s |= RKPulseStatusUsedForMoments;
+        }
+        origin = RKNextModuloS(origin, depth);
+    }
+}
+
+// Drop the backlog when an overflow is projected
+static void dropBacklog(RKMomentEngine *engine, const uint32_t j, const uint32_t k) {
+    const uint32_t depth = engine->radarDescription->pulseBufferDepth;
+    RKModuloPath *path = &engine->momentSource[j];
+    RKRay *ray;
+    uint32_t i;
+    releasePulses(engine, path->origin, path->identifier, (k + depth - path->origin) % depth + 1);
+    i = j;
+    do {
+        i = RKPreviousModuloS(i, engine->radarDescription->rayBufferDepth);
+        path = &engine->momentSource[i];
+        if (path->length > 0) {
+            releasePulses(engine, path->origin, path->identifier, path->length + 1);
+        }
+        path->length = 0;
+        engine->business--;
+        ray = RKGetRayFromBuffer(engine->rayBuffer, i);
+    } while (!(ray->header.s & RKRayStatusReady) && engine->state & RKEngineStateWantActive);
+}
+
 int RKNoiseFromConfig(RKMomentScratch *space, RKPulse **pulses, const uint16_t pulseCount) {
     space->noise[0] = space->config->noise[0];
     space->noise[1] = space->config->noise[1];
@@ -300,6 +334,7 @@ static void *momentEngineCore(void *in) {
     RKPulse *S, *E, *pulses[RKMaximumPulsesPerRay];
     RKMarker marker = RKMarkerNull;
     float deltaAzimuth, deltaElevation;
+    bool intact;
     char *string;
 
     char sweepMarkerHead[20] = "S", sweepMarkerTail[20] = "E";
@@ -467,6 +502,18 @@ static void *momentEngineCore(void *in) {
             pulses[k++] = pulse;
             i = RKNextModuloS(i, engine->radarDescription->pulseBufferDepth);
         } while (k <= path.length);
+
+        // The path is intact only if it has not been cancelled (length = 0) by the gatherer and every pulse
+        // is still the one the gatherer assigned, i.e., the slot has not been recycled by the producer.
+        intact = path.length > 0;
+        for (k = 0; intact && k <= path.length; k++) {
+            intact = pulses[k]->header.i == path.identifier + k;
+        }
+        if (!intact && path.length > 0 && engine->verbose > 1) {
+            RKLog("%s Warning. Pulses of ray %u recycled before processing.   origin = %u   length = %u\n",
+                  me->name, io, path.origin, path.length);
+        }
+
         path.length++;
         // printf("k = %d   is = %u   ie = %u\n", k, is, ie);
 
@@ -480,7 +527,7 @@ static void *momentEngineCore(void *in) {
         #endif
 
         // Duplicate a linear array for processor if we are to process; otherwise, just skip this group
-        if (path.length > 3 && deltaAzimuth < 3.0f && deltaElevation < 3.0f && pulses[0]->header.s & RKPulseStatusCompressed) {
+        if (intact && path.length > 3 && deltaAzimuth < 3.0f && deltaElevation < 3.0f && pulses[0]->header.s & RKPulseStatusCompressed) {
             // Initialize the scratch space
             prepareScratch(space);
 
@@ -674,16 +721,16 @@ static void *momentEngineCore(void *in) {
             ray->header.s |= RKRayStatusSkipped;
         }
 
-        // Mark all pulses as used for moments whether processed or not
+        // Mark all pulses as used for moments whether processed or not, but never touch a slot that has been
+        // recycled since the gatherer assigned it (it now holds a different pulse, or is vacant)
         path.length--;
         k = 0;
         do {
-            pulse = pulses[k++];
-            // Mark the pulse as used for moments
-            pulse->header.s |= RKPulseStatusUsedForMoments;
-            if (k == 0) {
-                RKLog("pulseIndex %llu   .s = %x\n", pulse->header.i, pulse->header.s);
+            pulse = pulses[k];
+            if (pulse->header.i == path.identifier + k) {
+                pulse->header.s |= RKPulseStatusUsedForMoments;
             }
+            k++;
         } while (k <= path.length);
 
         // Update the rest of the ray header
@@ -767,6 +814,9 @@ static void *pulseGatherer(void *_in) {
     sem_t *sem[engine->coreCount];
 
     unsigned int skipCounter = 0;
+
+    // Whether the identity of the first ray origin is yet to be established
+    bool fresh = true;
 
     // Beam index at t = 0 and t = 1 (previous sample)
     uint32_t i0;
@@ -885,26 +935,33 @@ static void *pulseGatherer(void *_in) {
             skipCounter = engine->radarDescription->pulseBufferDepth / 10;
             RKLog("%s Warning. Projected an overflow.   lead-min-max lag = %.2f / %.2f / %.2f   j = %d   pulseIndex = %d vs %d\n",
                 engine->name, engine->lag, engine->minWorkerLag, engine->maxWorkerLag, j, *engine->pulseIndex, k);
-            // Skip the ray: set source length to 0 for those that are currenly being or have not been processed. Save the j-th source, which is current.
-            i = j;
-            do {
-                i = RKPreviousModuloS(i, engine->radarDescription->rayBufferDepth);
-                engine->momentSource[i].length = 0;
-                engine->business--;
-                ray = RKGetRayFromBuffer(engine->rayBuffer, i);
-            } while (!(ray->header.s & RKRayStatusReady) && engine->state & RKEngineStateWantActive);
+            // Drop the backlog: cancel the rays that are being or have not been processed and release their pulses,
+            // along with the pulses gathered so far for the j-th ray (including this one)
+            dropBacklog(engine, j, k);
         } else if (skipCounter > 0) {
-            // Skip processing if we are in skipping mode
+            // Skip processing if we are in skipping mode, release the pulse right away so that consumers can proceed
+            pulse->header.s |= RKPulseStatusUsedForMoments;
             if (--skipCounter == 0) {
                 for (i = 0; i < engine->coreCount; i++) {
                     engine->workers[i].lag = 0.0f;
                 }
+                // Start a fresh ray from the next pulse, the j-th source was released in dropBacklog()
+                engine->momentSource[j].origin = RKNextModuloS(k, engine->radarDescription->pulseBufferDepth);
+                engine->momentSource[j].identifier = pulse->header.i + 1;
+                fresh = false;
+                count = 0;
+                i1 = (uint32_t)-1;
                 if (engine->verbose) {
                     RKLog(">%s Info. Skipped a chunk.   pulseIndex = %d vs %d\n", engine->name, *engine->pulseIndex, k);
                 }
             }
         } else {
             // Gather the start and end pulses and post a worker to process for a ray
+            if (fresh) {
+                engine->momentSource[j].origin = k;
+                engine->momentSource[j].identifier = pulse->header.i;
+                fresh = false;
+            }
             if (pulse->header.positionIndex == (uint32_t)-1) {
                 config = &engine->configBuffer[pulse->header.configIndex];
                 if (pulse->header.marker & RKMarkerSweepMiddle && (config->startMarker & RKMarkerScanTypeMask) == RKMarkerScanTypePPI) {
@@ -924,6 +981,7 @@ static void *pulseGatherer(void *_in) {
                 pulse->header.s |= RKPulseStatusUsedForMoments;
             } else if (pulse->header.marker & RKMarkerSweepBegin) {
                 engine->momentSource[j].origin = k;
+                engine->momentSource[j].identifier = pulse->header.i;
                 count = 0;
                 i1 = i0;
             }
@@ -966,8 +1024,10 @@ static void *pulseGatherer(void *_in) {
                     // New origin for the next ray
                     if (pulse->header.marker & RKMarkerSweepEnd)  {
                         engine->momentSource[j].origin = RKNextModuloS(k, engine->radarDescription->pulseBufferDepth);
+                        engine->momentSource[j].identifier = pulse->header.i + 1;
                     } else {
                         engine->momentSource[j].origin = k;
+                        engine->momentSource[j].identifier = pulse->header.i;
                     }
                     ray = RKGetRayFromBuffer(engine->rayBuffer, j);
                     ray->header.s = RKRayStatusVacant;
@@ -1046,6 +1106,7 @@ static void *pulseGatherer(void *_in) {
     return NULL;
 }
 
+// Deprecated. Use pulseGatherer() instead. This version is kept for reference only.
 static void *pulseGathererV1(void *_in) {
     RKMomentEngine *engine = (RKMomentEngine *)_in;
 
