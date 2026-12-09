@@ -196,6 +196,14 @@ void RKBuiltInCompressor(RKUserModule _Nullable ignore, RKCompressionScratch *sc
             X += filterAnchor->inputOrigin;
             RKSIMD_Int2Complex(X, (RKComplex *)in, inBound);
         }
+        // Samples received while the pulse is transmitted (transmitter leakage) and a guard after it: zero, so that the
+        // gates of the blind range hold the echo received after the transmission only (RKPulseEngineSetTransmitBlanking)
+        if (scratch->transmitBlank > 0) {
+            const int blank = scratch->transmitBlank - (int)filterAnchor->inputOrigin;
+            if (blank > 0) {
+                memset(in, 0, MIN(blank, (int)inBound) * sizeof(fftwf_complex));
+            }
+        }
 
         // Zero pad the input; a filter is always zero-padded in the setter function.
         if (planSize > inBound) {
@@ -470,6 +478,10 @@ static void *pulseEngineCore(void *_in) {
         } else {
             // Go through all the filters in this filter group
             blindGateCount = 0;
+            int transmitCount = 0;
+            for (j = 0; j < engine->filterCounts[gid]; j++) {
+                transmitCount += engine->filterAnchors[gid][j].length;
+            }
             for (j = 0; j < engine->filterCounts[gid]; j++) {
                 // Get the plan index and size from parent engine
                 planIndex = engine->planIndices[i0][j];
@@ -480,6 +492,7 @@ static void *pulseEngineCore(void *_in) {
                 scratch->filter = engine->filters[gid][j];
                 scratch->filterAnchor = &engine->filterAnchors[gid][j];
                 scratch->planIndex = planIndex;
+                scratch->transmitBlank = engine->transmitBlankGuard >= 0 ? transmitCount + engine->transmitBlankGuard : -1;
                 scratch->waveformGroupdId = gid;
                 scratch->waveformFilterId = j;
 
@@ -991,6 +1004,7 @@ RKPulseEngine *RKPulseEngineInit(void) {
     engine->doneStatus = RKPulseStatusProcessed;
     engine->compressor = &RKBuiltInCompressor;
     engine->memoryUsage = sizeof(RKPulseEngine);
+    engine->transmitBlankGuard = -1;
     pthread_mutex_init(&engine->mutex, NULL);
     return engine;
 }
@@ -1121,6 +1135,14 @@ void RKPulseEngineSetCoreOrigin(RKPulseEngine *engine, const uint8_t origin) {
 
 void RKPulseEngineSetDoneStatus(RKPulseEngine *engine, const RKPulseStatus status) {
     engine->doneStatus = status;
+}
+
+// Samples received during the transmission of the pulse (plus guard samples) are set to zero before compression. In the
+// blind range of a long pulse the receiver otherwise sees the transmitter: a zero-Doppler leakage echo in every ray
+// (oi95 on PX-1000, 5-6 Dec 2026: SNR >= 10 dB on all rays at 3.6-14.2 km). guard < 0: off (default).
+void RKPulseEngineSetTransmitBlanking(RKPulseEngine *engine, const int guard) {
+    engine->transmitBlankGuard = guard;
+    RKLog("%s Transmit blanking %s.\n", engine->name, guard >= 0 ? "on" : "off");
 }
 
 void RKPulseEngineSetWaitForRingFilter(RKPulseEngine *engine, const bool answer) {

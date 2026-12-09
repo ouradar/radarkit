@@ -82,6 +82,7 @@ struct rk_pulse_engine {
     float                            maxWorkerLag;
     int                              almostFull;
     size_t                           memoryUsage;
+    int32_t                          transmitBlankGuard;                           // Blank the samples received during transmission + this (< 0: off)
 };
 
 RKPulseEngine *RKPulseEngineInit(void);
@@ -102,6 +103,7 @@ void RKPulseEngineSetCoreCount(RKPulseEngine *, const uint8_t);
 void RKPulseEngineSetCoreOrigin(RKPulseEngine *, const uint8_t);
 void RKPulseEngineSetDoneStatus(RKPulseEngine *, const RKPulseStatus);
 void RKPulseEngineSetWaitForRingFilter(RKPulseEngine *, const bool);
+void RKPulseEngineSetTransmitBlanking(RKPulseEngine *, const int guard);
 
 int RKPulseEngineResetFilters(RKPulseEngine *);
 int RKPulseEngineSetFilterCountOfGroup(RKPulseEngine *, const int group, const int count);

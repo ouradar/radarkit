@@ -1784,7 +1784,7 @@ int RKGoLive(RKRadar *radar) {
         RKPulseRingFilterEngineStart(radar->pulseRingFilterEngine);
         // Intrapulse-guided velocity: on by default (RKIntrapulse.h), off with RKSetIntrapulseVelocity() or 'di 0'
         if (RKIntrapulseDefaultOn && radar->momentEngine->intrapulse == NULL) {
-            RKIntrapulseAttach(radar->momentEngine, NULL);
+            RKSetIntrapulseVelocity(radar, true);
         } else {
             RKIntrapulseReset(radar->momentEngine);
         }

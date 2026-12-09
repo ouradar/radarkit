@@ -49,6 +49,7 @@ typedef struct rk_compression_scratch {
     uint16_t                         waveformFilterId;                             // Index of RKConfig->waveform->filterAnchor to use
     uint16_t                         planIndex;                                    // DFT plan index
     RKUserResource                   userResource;                                 //
+    int32_t                          transmitBlank;                                // Raw samples blanked from the start (< 0: none)
 } RKCompressionScratch;
 
 //
