@@ -176,7 +176,7 @@ static void *pulseRecorder(void *in) {
                       engine->name,
                       RKUIntegerToCommaStyleString(identifier - recorded - 1), identifier - recorded - 1 > 1 ? "s" : "",
                       RKUIntegerToCommaStyleString(dropCount), k, *engine->pulseIndex);
-            } else {
+            } else if (identifier > 0) {
                 RKLog("%s Warning. Pulse identity went backward.   %llu -> %llu   k = %d\n",
                       engine->name, (unsigned long long)recorded, (unsigned long long)identifier, k);
             }
