@@ -655,5 +655,22 @@ int RKRayNoiseEstimator(RKMomentScratch *space, RKPulse **pulses, const uint16_t
         printf("R[%d][%d] = %f, %f   aR[%d][%d] = %f\n", p, k, R->i[k], R->q[k], p, k, aR[k]);
     }
     #endif
+    // Default secondary stream noise to primary stream; re-estimate when multi-stream pulses are packed
+    space->noiseX[0] = space->noise[0];
+    space->noiseX[1] = space->noise[1];
+    if (pulses != NULL && pulseCount > 0 && pulses[0]->parameters.streamCount >= 2 && pulses[0]->parameters.streamOffset > 0) {
+        for (p = 0; p < 2; p++) {
+            RKZeroOutIQZ(&space->RX[p][0], space->capacity);
+            RKIQZ *RX = &space->RX[p][0];
+            RKFloat *aRX = space->aRX[p][0];
+            for (k = 0; k < pulseCount; k++) {
+                RKIQZ Xn = RKGetSplitComplexStreamFromPulse(pulses[k], p, 1);
+                RKSIMD_zcma(&Xn, &Xn, &RX[0], gateCount, 1);
+            }
+            RKSIMD_izscl(&RX[0], 1.0f / (float)pulseCount, gateCount);
+            RKSIMD_zabs(&RX[0], aRX, gateCount);
+            space->noiseX[p] = noise_estimate(aRX, pulseCount, gateCount, &Nind);
+        }
+    }
     return RKResultSuccess;
 }

@@ -176,6 +176,7 @@ RKPulse *RKGetPulseFromBuffer(RKBuffer, const uint32_t pulseIndex);
 RKInt16C *RKGetInt16CDataFromPulse(RKPulse *, const uint32_t);
 RKComplex *RKGetComplexDataFromPulse(RKPulse *, const uint32_t);
 RKIQZ RKGetSplitComplexDataFromPulse(RKPulse *, const uint32_t);
+RKIQZ RKGetSplitComplexStreamFromPulse(RKPulse *, const uint32_t, const uint32_t);
 int RKClearPulseBuffer(RKBuffer, const uint32_t);
 int RKReadPulseFromFileReference(RKPulse *, RKFileHeader *, FILE *);
 RKPulse *RKGetVacantPulseFromBuffer(RKBuffer, uint32_t *, const uint32_t);

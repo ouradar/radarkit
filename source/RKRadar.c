@@ -28,6 +28,7 @@ enum UIDType {
 typedef struct rk_old_source {
     RKRadar       *radar;
     RKUserModule  module;
+    void          (*freeRoutine)(RKUserModule);
     uint64_t      targetConfigId;
 } RKOldUserModule;
 
@@ -68,7 +69,10 @@ void *freeUserModuleDelayed(void *input) {
     if (radar->desc.initFlags & RKInitFlagVerbose) {
         RKLog("Freeing user module %p ...\n", resource->module);
     }
-    radar->userModuleFree(resource->module);
+    if (resource->freeRoutine != NULL) {
+        resource->freeRoutine(resource->module);
+    }
+    free(resource);
     return NULL;
 }
 
@@ -1496,17 +1500,20 @@ int RKSetWaveform(RKRadar *radar, RKWaveform *waveform) {
     // Run user module initiation
     if (radar->userModuleInit && radar->userModuleFree) {
         RKUserModule old = radar->userModule;
+        void (*oldFree)(RKUserModule) = radar->userModuleFree;
         RKUserModule new = radar->userModuleInit(waveform);
         radar->userModule = new;
         radar->pulseEngine->userModule = radar->userModule;
         radar->momentEngine->userModule = radar->userModule;
-        if (old != NULL) {
+        if (old != NULL && oldFree != NULL) {
             RKOldUserModule *resource = (RKOldUserModule *)malloc(sizeof(RKOldUserModule));
             resource->radar = radar;
             resource->module = old;
+            resource->freeRoutine = oldFree;
             resource->targetConfigId = config->i;
             pthread_t tid;
             pthread_create(&tid, NULL, &freeUserModuleDelayed, resource);
+            pthread_detach(tid);
         }
     }
     // Send the waveform pointers to config buffer
@@ -1597,10 +1604,77 @@ int RKSetUserModule(RKRadar *radar,
                     void (*routineFree)(RKUserModule),
                     void (*compressor)(RKUserModule, RKCompressionScratch *),
                     void (*calibrator)(RKUserModule, RKMomentScratch *)) {
+    RKUserModule old = radar->userModule;
+    void (*oldFree)(RKUserModule) = radar->userModuleFree;
+
+    // Safely detach and schedule free of previous plugin instance when switching or unsetting
+    if (old != NULL && (oldFree != routineFree || routineInit == NULL)) {
+        RKConfig *config = RKGetLatestConfig(radar);
+        radar->userModule = NULL;
+        if (radar->pulseEngine != NULL) {
+            radar->pulseEngine->userModule = NULL;
+        }
+        if (radar->momentEngine != NULL) {
+            radar->momentEngine->userModule = NULL;
+        }
+        if (oldFree != NULL) {
+            if ((radar->state & RKRadarStateLive) && radar->pulseEngine != NULL && radar->pulseEngine->workers != NULL) {
+                RKOldUserModule *resource = (RKOldUserModule *)malloc(sizeof(RKOldUserModule));
+                resource->radar = radar;
+                resource->module = old;
+                resource->freeRoutine = oldFree;
+                resource->targetConfigId = config != NULL ? config->i : 0;
+                pthread_t tid;
+                pthread_create(&tid, NULL, &freeUserModuleDelayed, resource);
+                pthread_detach(tid);
+            } else {
+                oldFree(old);
+            }
+        }
+    }
+
     radar->userModuleInit = routineInit;
     radar->userModuleFree = routineFree;
-    radar->pulseEngine->compressor = compressor;
-    radar->momentEngine->calibrator = calibrator;
+    if (radar->pulseEngine != NULL) {
+        radar->pulseEngine->compressor = compressor != NULL ? compressor : &RKBuiltInCompressor;
+    }
+    if (radar->momentEngine != NULL) {
+        radar->momentEngine->calibrator = calibrator != NULL ? calibrator : &RKCalibratorSimple;
+    }
+    return RKResultSuccess;
+}
+
+int RKUnsetUserModule(RKRadar *radar) {
+    return RKSetUserModule(radar, NULL, NULL, &RKBuiltInCompressor, &RKCalibratorSimple);
+}
+
+int RKSetMomentProcessor(RKRadar *radar,
+                         int (*routine)(RKMomentScratch *, RKPulse **, const uint16_t),
+                         const uint8_t lagCount) {
+    if (radar->momentEngine == NULL) {
+        return RKResultNoMomentEngine;
+    }
+    if (routine == NULL) {
+        return RKResultNullInput;
+    }
+    radar->momentEngine->momentProcessor = routine;
+    radar->momentEngine->processorLagCount = lagCount > 0 ? lagCount : 2;
+    RKLog("Moment processor set to %sUser Defined @ %p%s\n",
+          rkGlobalParameters.showColor ? "\033[4m" : "",
+          routine,
+          rkGlobalParameters.showColor ? "\033[24m" : "");
+    return RKResultSuccess;
+}
+
+int RKSetNoiseEstimator(RKRadar *radar,
+                        int (*routine)(RKMomentScratch *, RKPulse **, const uint16_t)) {
+    if (radar->momentEngine == NULL) {
+        return RKResultNoMomentEngine;
+    }
+    if (routine == NULL) {
+        return RKResultNullInput;
+    }
+    RKMomentEngineSetNoiseEstimator(radar->momentEngine, routine);
     return RKResultSuccess;
 }
 

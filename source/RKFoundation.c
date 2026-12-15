@@ -1422,6 +1422,17 @@ RKIQZ RKGetSplitComplexDataFromPulse(RKPulse *pulse, const uint32_t c) {
     return data;
 }
 
+// Get a packed split-complex sub-stream (stream 0 = primary, stream 1 = secondary) from a pulse
+RKIQZ RKGetSplitComplexStreamFromPulse(RKPulse *pulse, const uint32_t c, const uint32_t stream) {
+    RKIQZ data = RKGetSplitComplexDataFromPulse(pulse, c);
+    if (stream > 0) {
+        const uint32_t offset = stream * pulse->parameters.streamOffset;
+        data.i += offset;
+        data.q += offset;
+    }
+    return data;
+}
+
 // Clear the pulse
 int RKClearPulseBuffer(RKBuffer buffer, const uint32_t count) {
     for (uint32_t k = 0; k < count; k++) {

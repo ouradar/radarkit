@@ -383,6 +383,7 @@ static void *pulseEngineCore(void *_in) {
     // Pass down other parameters in scratch space
     scratch->config = &engine->configBuffer[0];
     scratch->fftModule = engine->fftModule;
+    scratch->pulseToRayRatio = MAX(1, engine->radarDescription->pulseToRayRatio);
 
     engine->memoryUsage += mem;
 
@@ -494,38 +495,42 @@ static void *pulseEngineCore(void *_in) {
             } // for (j = 0; j < engine->filterCount ...
             pulse->parameters.filterCounts[0] = j;
             pulse->parameters.filterCounts[1] = j;
-            pulse->header.pulseWidthSampleCount = blindGateCount;
-            #ifdef DEBUG_IQ
-            if (pulse->header.i % 1000 == 0) {
-                RKLog("-- %d --> %d\n", pulse->header.gateCount, pulse->header.gateCount - blindGateCount);
+            if (!(pulse->header.s & RKPulseStatusDownSampled)) {
+                pulse->header.pulseWidthSampleCount = blindGateCount;
+                #ifdef DEBUG_IQ
+                if (pulse->header.i % 1000 == 0) {
+                    RKLog("-- %d --> %d\n", pulse->header.gateCount, pulse->header.gateCount - blindGateCount);
+                }
+                #endif
+                pulse->header.gateCount += 1 - blindGateCount;
             }
-            #endif
-            pulse->header.gateCount += 1 - blindGateCount;
             pulse->header.s |= RKPulseStatusCompressed;
         }
 
-        // Down-sampling regardless if the pulse was compressed or skipped
-        int stride = MAX(1, engine->radarDescription->pulseToRayRatio);
-        if (stride > 1) {
-            pulse->header.downSampledGateCount = (pulse->header.gateCount + stride - 1) / stride;
-            // The tail part can be emptied but we are going to use it to store the compressed response prior to down-sampling for AScope viewing
-            for (p = 0; p < 2; p++) {
-                RKComplex *YCopy = RKGetComplexDataFromPulse(pulseCopy, p);
-                RKComplex *Y = RKGetComplexDataFromPulse(pulse, p);
-                RKIQZ Z = RKGetSplitComplexDataFromPulse(pulse, p);
-                memcpy(YCopy, Y, (pulse->header.gateCount - pulse->header.downSampledGateCount) * sizeof(RKComplex));
-                for (i = 0, j = 0; j < pulse->header.gateCount; i++, j += stride) {
-                    Y[i].i = Y[j].i;
-                    Y[i].q = Y[j].q;
-                    Z.i[i] = Z.i[j];
-                    Z.q[i] = Z.q[j];
+        // Down-sampling regardless if the pulse was compressed or skipped (skip if custom compressor already packed/down-sampled)
+        if (!(pulse->header.s & RKPulseStatusDownSampled)) {
+            int stride = MAX(1, engine->radarDescription->pulseToRayRatio);
+            if (stride > 1) {
+                pulse->header.downSampledGateCount = (pulse->header.gateCount + stride - 1) / stride;
+                // The tail part can be emptied but we are going to use it to store the compressed response prior to down-sampling for AScope viewing
+                for (p = 0; p < 2; p++) {
+                    RKComplex *YCopy = RKGetComplexDataFromPulse(pulseCopy, p);
+                    RKComplex *Y = RKGetComplexDataFromPulse(pulse, p);
+                    RKIQZ Z = RKGetSplitComplexDataFromPulse(pulse, p);
+                    memcpy(YCopy, Y, (pulse->header.gateCount - pulse->header.downSampledGateCount) * sizeof(RKComplex));
+                    for (i = 0, j = 0; j < pulse->header.gateCount; i++, j += stride) {
+                        Y[i].i = Y[j].i;
+                        Y[i].q = Y[j].q;
+                        Z.i[i] = Z.i[j];
+                        Z.q[i] = Z.q[j];
+                    }
+                    memcpy(&Y[i], YCopy, (pulse->header.gateCount - pulse->header.downSampledGateCount) * sizeof(RKComplex));
                 }
-                memcpy(&Y[i], YCopy, (pulse->header.gateCount - pulse->header.downSampledGateCount) * sizeof(RKComplex));
+            } else {
+                pulse->header.downSampledGateCount = pulse->header.gateCount;
             }
-        } else {
-            pulse->header.downSampledGateCount = pulse->header.gateCount;
+            pulse->header.s |= RKPulseStatusDownSampled;
         }
-        pulse->header.s |= RKPulseStatusDownSampled;
 
         // Record down the latest processed pulse index
         me->pid = i0;

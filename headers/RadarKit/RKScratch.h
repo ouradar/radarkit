@@ -48,6 +48,7 @@ typedef struct rk_compression_scratch {
     uint16_t                         waveformGroupdId;                             // Index of RKConfig->waveform to use
     uint16_t                         waveformFilterId;                             // Index of RKConfig->waveform->filterAnchor to use
     uint16_t                         planIndex;                                    // DFT plan index
+    uint16_t                         pulseToRayRatio;                              // Down-sampling ratio from pulse to ray
     RKUserResource                   userResource;                                 //
 } RKCompressionScratch;
 
@@ -75,7 +76,8 @@ typedef struct rk_moment_scratch {
     RKFloat                          *aRX[2][RKMaximumLagCount];                   // abs(RX)
     RKFloat                          *aCX[2][2 * RKMaximumLagCount - 1];           // abs(CX)
     RKFloat                          *gC;                                          // Gaussian fitted CCF(0)  NOTE: Need to extend this to multi-multilag
-    RKFloat                          noise[2];                                     // Noise floor of each channel
+    RKFloat                          noise[2];                                     // Noise floor of each channel (H, V / stream 0)
+    RKFloat                          noiseX[2];                                    // Noise floor of secondary sub-streams (H, V / stream 1)
     RKFloat                          velocityFactor;                               // Velocity factor to multiply by atan2(R(1))
     RKFloat                          widthFactor;                                  // Width factor to multiply by the ln(S/|R(1)|) :
     RKFloat                          KDPFactor;                                    // Normalization factor of 1.0 / gateWidth in kilometers
