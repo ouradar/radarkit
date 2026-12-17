@@ -769,6 +769,7 @@ static void *momentEngineCore(void *in) {
 
         // Update processed index
         me->pid = ie;
+        __atomic_store_n(&me->cid, config->i, __ATOMIC_RELEASE);
         me->lag = fmodf((float)(*engine->pulseIndex + engine->radarDescription->pulseBufferDepth - me->pid) / engine->radarDescription->pulseBufferDepth, 1.0f);
 
         // Done processing, get the time

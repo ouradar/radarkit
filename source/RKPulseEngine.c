@@ -534,7 +534,7 @@ static void *pulseEngineCore(void *_in) {
 
         // Record down the latest processed pulse index
         me->pid = i0;
-        me->cid = scratch->config->i;
+        __atomic_store_n(&me->cid, scratch->config->i, __ATOMIC_RELEASE);
         me->lag = RKModuloLag(*engine->pulseIndex, i0, engine->radarDescription->pulseBufferDepth) / (float)engine->radarDescription->pulseBufferDepth;
 
         pulse->header.s |= RKPulseStatusProcessed;

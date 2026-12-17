@@ -29,6 +29,8 @@ typedef struct rk_old_source {
     RKRadar       *radar;
     RKUserModule  module;
     void          (*freeRoutine)(RKUserModule);
+    RKWaveform    *waveform;
+    RKWaveform    *waveformDecimate;
     uint64_t      targetConfigId;
 } RKOldUserModule;
 
@@ -58,19 +60,42 @@ void *freeUserModuleDelayed(void *input) {
     int k = 0;
     do {
         all = true;
-        for (int c = 0; c < radar->pulseEngine->coreCount; c++) {
-            all &= radar->pulseEngine->workers[c].cid >= resource->targetConfigId;
+        if (radar->pulseEngine != NULL && radar->pulseEngine->workers != NULL) {
+            for (int c = 0; c < radar->pulseEngine->coreCount; c++) {
+                all &= __atomic_load_n(&radar->pulseEngine->workers[c].cid, __ATOMIC_ACQUIRE) >= resource->targetConfigId;
+            }
+        }
+        if (radar->momentEngine != NULL && radar->momentEngine->workers != NULL) {
+            for (int c = 0; c < radar->momentEngine->coreCount; c++) {
+                all &= __atomic_load_n(&radar->momentEngine->workers[c].cid, __ATOMIC_ACQUIRE) >= resource->targetConfigId;
+            }
         }
         usleep(10000);
     } while (radar->active && k++ < 500 && !all);
-    if (k == 500) {
+    if (radar->active && all) {
+        // Brief grace period after all workers have advanced past targetConfigId
+        usleep(20000);
+    }
+    if (k == 500 && resource->module != NULL) {
         RKLog("Forcing removal of user module %p ...\n", resource->module);
     }
-    if (radar->desc.initFlags & RKInitFlagVerbose) {
-        RKLog("Freeing user module %p ...\n", resource->module);
-    }
-    if (resource->freeRoutine != NULL) {
+    if (resource->module != NULL && resource->freeRoutine != NULL) {
+        if (radar->desc.initFlags & RKInitFlagVerbose) {
+            RKLog("Freeing user module %p ...\n", resource->module);
+        }
         resource->freeRoutine(resource->module);
+    }
+    if (resource->waveformDecimate != NULL) {
+        if (radar->desc.initFlags & RKInitFlagVeryVerbose) {
+            RKLog("Freeing radar->waveformDecimate cache ...\n");
+        }
+        RKWaveformFree(resource->waveformDecimate);
+    }
+    if (resource->waveform != NULL) {
+        if (radar->desc.initFlags & RKInitFlagVeryVerbose) {
+            RKLog("Freeing radar->waveform cache ...\n");
+        }
+        RKWaveformFree(resource->waveform);
     }
     free(resource);
     return NULL;
@@ -1498,22 +1523,29 @@ int RKSetWaveform(RKRadar *radar, RKWaveform *waveform) {
         }
     }
     // Run user module initiation
+    RKUserModule oldModule = NULL;
+    void (*oldModuleFree)(RKUserModule) = NULL;
     if (radar->userModuleInit && radar->userModuleFree) {
-        RKUserModule old = radar->userModule;
-        void (*oldFree)(RKUserModule) = radar->userModuleFree;
-        RKUserModule new = radar->userModuleInit(waveform);
-        radar->userModule = new;
-        radar->pulseEngine->userModule = radar->userModule;
-        radar->momentEngine->userModule = radar->userModule;
-        if (old != NULL && oldFree != NULL) {
-            RKOldUserModule *resource = (RKOldUserModule *)malloc(sizeof(RKOldUserModule));
-            resource->radar = radar;
-            resource->module = old;
-            resource->freeRoutine = oldFree;
-            resource->targetConfigId = config->i;
-            pthread_t tid;
-            pthread_create(&tid, NULL, &freeUserModuleDelayed, resource);
-            pthread_detach(tid);
+        oldModule = radar->userModule;
+        oldModuleFree = radar->userModuleFree;
+        RKUserModule newModule = radar->userModuleInit(waveform);
+        radar->userModule = newModule;
+        __atomic_store_n(&radar->pulseEngine->userModule, newModule, __ATOMIC_RELEASE);
+        if (radar->momentEngine != NULL) {
+            __atomic_store_n(&radar->momentEngine->userModule, newModule, __ATOMIC_RELEASE);
+        }
+        if (newModule != NULL) {
+            if (radar->userModuleCompressor != NULL) {
+                radar->pulseEngine->compressor = radar->userModuleCompressor;
+            }
+            if (radar->momentEngine != NULL && radar->userModuleCalibrator != NULL) {
+                radar->momentEngine->calibrator = radar->userModuleCalibrator;
+            }
+        } else {
+            radar->pulseEngine->compressor = &RKBuiltInCompressor;
+            if (radar->momentEngine != NULL) {
+                radar->momentEngine->calibrator = &RKCalibratorSimple;
+            }
         }
     }
     // Send the waveform pointers to config buffer
@@ -1527,17 +1559,37 @@ int RKSetWaveform(RKRadar *radar, RKWaveform *waveform) {
     if (radar->desc.initFlags & RKInitFlagVeryVerbose) {
         RKLog("Waveform '%s' cached.\n", waveform->name);
     }
-    if (oldWaveformDecimate != NULL) {
-        if (radar->desc.initFlags & RKInitFlagVeryVerbose) {
-            RKLog("Freeing radar->waveformDecimate cache ...\n");
+    // Free previous user module and waveform caches only after pulse & moment workers advance past the new config
+    if ((oldModule != NULL && oldModuleFree != NULL) || oldWaveform != NULL || oldWaveformDecimate != NULL) {
+        if ((radar->state & RKRadarStateLive) && radar->pulseEngine != NULL && radar->pulseEngine->workers != NULL) {
+            RKConfig *latestConfig = RKGetLatestConfig(radar);
+            RKOldUserModule *resource = (RKOldUserModule *)malloc(sizeof(RKOldUserModule));
+            resource->radar = radar;
+            resource->module = oldModule;
+            resource->freeRoutine = oldModuleFree;
+            resource->waveform = oldWaveform;
+            resource->waveformDecimate = oldWaveformDecimate;
+            resource->targetConfigId = latestConfig != NULL ? latestConfig->i : (config != NULL ? config->i + 1 : 0);
+            pthread_t tid;
+            pthread_create(&tid, NULL, &freeUserModuleDelayed, resource);
+            pthread_detach(tid);
+        } else {
+            if (oldModule != NULL && oldModuleFree != NULL) {
+                oldModuleFree(oldModule);
+            }
+            if (oldWaveformDecimate != NULL) {
+                if (radar->desc.initFlags & RKInitFlagVeryVerbose) {
+                    RKLog("Freeing radar->waveformDecimate cache ...\n");
+                }
+                RKWaveformFree(oldWaveformDecimate);
+            }
+            if (oldWaveform != NULL) {
+                if (radar->desc.initFlags & RKInitFlagVeryVerbose) {
+                    RKLog("Freeing radar->waveform cache ...\n");
+                }
+                RKWaveformFree(oldWaveform);
+            }
         }
-        RKWaveformFree(oldWaveformDecimate);
-    }
-    if (oldWaveform != NULL) {
-        if (radar->desc.initFlags & RKInitFlagVeryVerbose) {
-            RKLog("Freeing radar->waveform cache ...\n");
-        }
-        RKWaveformFree(oldWaveform);
     }
     if (radar->desc.initFlags & RKInitFlagVerbose) {
         RKPulseEngineFilterSummary(radar->pulseEngine);
@@ -1606,24 +1658,29 @@ int RKSetUserModule(RKRadar *radar,
                     void (*calibrator)(RKUserModule, RKMomentScratch *)) {
     RKUserModule old = radar->userModule;
     void (*oldFree)(RKUserModule) = radar->userModuleFree;
+    const bool switchingOrUnsetting = (old != NULL && (oldFree != routineFree || routineInit == NULL));
 
-    // Safely detach and schedule free of previous plugin instance when switching or unsetting
-    if (old != NULL && (oldFree != routineFree || routineInit == NULL)) {
+    // Park engines on built-in callbacks BEFORE detaching old userModule so live workers never call a plugin with NULL
+    if (switchingOrUnsetting) {
         RKConfig *config = RKGetLatestConfig(radar);
-        radar->userModule = NULL;
         if (radar->pulseEngine != NULL) {
-            radar->pulseEngine->userModule = NULL;
+            radar->pulseEngine->compressor = &RKBuiltInCompressor;
+            __atomic_store_n(&radar->pulseEngine->userModule, NULL, __ATOMIC_RELEASE);
         }
         if (radar->momentEngine != NULL) {
-            radar->momentEngine->userModule = NULL;
+            radar->momentEngine->calibrator = &RKCalibratorSimple;
+            __atomic_store_n(&radar->momentEngine->userModule, NULL, __ATOMIC_RELEASE);
         }
+        radar->userModule = NULL;
         if (oldFree != NULL) {
             if ((radar->state & RKRadarStateLive) && radar->pulseEngine != NULL && radar->pulseEngine->workers != NULL) {
                 RKOldUserModule *resource = (RKOldUserModule *)malloc(sizeof(RKOldUserModule));
                 resource->radar = radar;
                 resource->module = old;
                 resource->freeRoutine = oldFree;
-                resource->targetConfigId = config != NULL ? config->i : 0;
+                resource->waveform = NULL;
+                resource->waveformDecimate = NULL;
+                resource->targetConfigId = config != NULL ? config->i + 1 : 0;
                 pthread_t tid;
                 pthread_create(&tid, NULL, &freeUserModuleDelayed, resource);
                 pthread_detach(tid);
@@ -1635,11 +1692,25 @@ int RKSetUserModule(RKRadar *radar,
 
     radar->userModuleInit = routineInit;
     radar->userModuleFree = routineFree;
-    if (radar->pulseEngine != NULL) {
-        radar->pulseEngine->compressor = compressor != NULL ? compressor : &RKBuiltInCompressor;
-    }
-    if (radar->momentEngine != NULL) {
-        radar->momentEngine->calibrator = calibrator != NULL ? calibrator : &RKCalibratorSimple;
+    radar->userModuleCompressor = compressor;
+    radar->userModuleCalibrator = calibrator;
+
+    // Only activate non-built-in callbacks immediately when not live or when a valid userModule is already attached.
+    // During a live module switch, RKSetWaveform() activates the new callbacks once userModuleInit() returns non-NULL.
+    if (routineInit == NULL) {
+        if (radar->pulseEngine != NULL) {
+            radar->pulseEngine->compressor = compressor != NULL ? compressor : &RKBuiltInCompressor;
+        }
+        if (radar->momentEngine != NULL) {
+            radar->momentEngine->calibrator = calibrator != NULL ? calibrator : &RKCalibratorSimple;
+        }
+    } else if (!(radar->state & RKRadarStateLive) || radar->userModule != NULL) {
+        if (radar->pulseEngine != NULL) {
+            radar->pulseEngine->compressor = compressor != NULL ? compressor : &RKBuiltInCompressor;
+        }
+        if (radar->momentEngine != NULL) {
+            radar->momentEngine->calibrator = calibrator != NULL ? calibrator : &RKCalibratorSimple;
+        }
     }
     return RKResultSuccess;
 }

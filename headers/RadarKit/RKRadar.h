@@ -215,6 +215,8 @@ struct rk_radar {
     RKUserModule                     userModule;
     RKUserModule                     (*userModuleInit)(RKWaveform *);
     void                             (*userModuleFree)(RKUserModule);
+    void                             (*userModuleCompressor)(RKUserModule, RKCompressionScratch *);
+    void                             (*userModuleCalibrator)(RKUserModule, RKMomentScratch *);
     //
     uint32_t                         developerMode;
 };
