@@ -155,6 +155,9 @@ int RKProductInitFromSweep(RKProduct *product, const RKSweep *sweep) {
         case RKMomentMethodPulsePairATSR:
             snprintf(product->header.momentMethod, sizeof(product->header.momentMethod), "pulse_pair_atsr");
             break;
+        case RKMomentMethodPulsePairOWM:
+            snprintf(product->header.momentMethod, sizeof(product->header.momentMethod), "pulse_pair_owm");
+            break;
         case RKMomentMethodMultiLag2:
             snprintf(product->header.momentMethod, sizeof(product->header.momentMethod), "multilag_2");
             break;
@@ -207,7 +210,9 @@ int RKProductInitFromSweep(RKProduct *product, const RKSweep *sweep) {
         }
     }
     // RKSweep is always in radians but the RKProduct should be in degrees for CF-Radials
-    if (product->desc.index == RKProductIndexP) {
+    if (product->desc.index == RKProductIndexP ||
+        product->desc.index == RKProductIndexPXh ||
+        product->desc.index == RKProductIndexPXv) {
         RKSIMD_iscl(product->data, 180.0f / M_PI, product->header.gateCount * product->header.rayCount);
     }
     return RKResultSuccess;

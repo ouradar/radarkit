@@ -192,7 +192,7 @@
 (x == RKPulsePairHop ? "RKPulsePairHop" : \
 (x == RKPulsePairATSR ? "RKPulsePairATSR" : \
 (x == RKMultiLag ? "RKMultiLag" : \
-(x == RKSpectralMoment ? "RKSpectralMoment" : "UnknownMomentMethod")))))
+(x == RKSpectralMoment ? "RKSpectralMoment" : "UserDefinedMomentMethod")))))
 
 typedef uint8_t       RKByte;                                                  //
 typedef float         RKFloat;                                                 // We can change this to double if we decided one day
@@ -1117,7 +1117,8 @@ enum {
     RKWaveformTypeTimeFrequencyMultiplexing      = (1 << 4),                   //
     RKWaveformTypeFromFile                       = (1 << 5),                   //
     RKWaveformTypeFlatAnchors                    = (1 << 6),                   // Frequency hopping has multiple waveforms but the anchors are identical
-    RKWaveformTypeFrequencyHoppingChirp          = (1 << 7)                    //
+    RKWaveformTypeFrequencyHoppingChirp          = (1 << 7),                   //
+    RKWaveformTypeOrthogonal                     = (1 << 8)                    // Orthogonal waveform multiplexing (simultaneous filters)
 };
 
 typedef uint32_t RKEventType;
@@ -1209,6 +1210,7 @@ enum {
     RKMomentMethodPulsePair,                                                   // Pulse pair
     RKMomentMethodPulsePairHop,                                                // Pulse pair frequency hopping
     RKMomentMethodPulsePairATSR,                                               // Pulse pair for alternative transmit simultaneous receive
+    RKMomentMethodPulsePairOWM,                                                // Pulse pair for orthogonal waveform multiplexing
     RKMomentMethodMultiLag2,                                                   // Multi-lag 2
     RKMomentMethodMultiLag3,                                                   // Multi-lag 3
     RKMomentMethodMultiLag4,                                                   // Multi-lag 4
@@ -1479,6 +1481,8 @@ typedef struct rk_pulse_parameters {
     uint32_t             filterCounts[2];                                      //
     uint32_t             planIndices[2][RKMaximumFilterCount];                 //
     uint32_t             planSizes[2][RKMaximumFilterCount];                   //
+    uint32_t             streamCount;                                          // Number of split-complex streams packed in Z[0..1] (1 = default, 2 = dual-stream)
+    uint32_t             streamOffset;                                         // Gate offset between streams in Z[0..1] (64-byte SIMD aligned)
 } RKPulseParameters;
 
 //

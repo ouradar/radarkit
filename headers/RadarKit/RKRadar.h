@@ -215,6 +215,8 @@ struct rk_radar {
     RKUserModule                     userModule;
     RKUserModule                     (*userModuleInit)(RKWaveform *);
     void                             (*userModuleFree)(RKUserModule);
+    void                             (*userModuleCompressor)(RKUserModule, RKCompressionScratch *);
+    void                             (*userModuleCalibrator)(RKUserModule, RKMomentScratch *);
     //
     uint32_t                         developerMode;
 };
@@ -299,8 +301,11 @@ int RKSetUserModule(RKRadar *,
                     void (*freeRoutine)(RKUserModule),
                     void (*compressor)(RKUserModule, RKCompressionScratch *),
                     void (*calibrator)(RKUserModule, RKMomentScratch *));
+int RKUnsetUserModule(RKRadar *);
 
-// Moment processor
+// Moment processor & noise estimator
+int RKSetMomentProcessor(RKRadar *, int (*)(RKMomentScratch *, RKPulse **, const uint16_t), const uint8_t);
+int RKSetNoiseEstimator(RKRadar *, int (*)(RKMomentScratch *, RKPulse **, const uint16_t));
 int RKSetMomentProcessorToMultiLag(RKRadar *, const uint8_t);
 int RKSetMomentProcessorToPulsePair(RKRadar *);
 int RKSetMomentProcessorToPulsePairHop(RKRadar *);

@@ -195,6 +195,8 @@ static void dropBacklog(RKMomentEngine *engine, const uint32_t j, const uint32_t
 int RKNoiseFromConfig(RKMomentScratch *space, RKPulse **pulses, const uint16_t pulseCount) {
     space->noise[0] = space->config->noise[0];
     space->noise[1] = space->config->noise[1];
+    space->noiseX[0] = space->config->noise[0];
+    space->noiseX[1] = space->config->noise[1];
     return RKResultSuccess;
 }
 
@@ -767,6 +769,7 @@ static void *momentEngineCore(void *in) {
 
         // Update processed index
         me->pid = ie;
+        __atomic_store_n(&me->cid, config->i, __ATOMIC_RELEASE);
         me->lag = fmodf((float)(*engine->pulseIndex + engine->radarDescription->pulseBufferDepth - me->pid) / engine->radarDescription->pulseBufferDepth, 1.0f);
 
         // Done processing, get the time
@@ -849,7 +852,7 @@ static void *pulseGatherer(void *_in) {
         } else if (engine->momentProcessor == NULL || engine->momentProcessor == &RKNullProcessor) {
             RKLog(">%s Warning. No moment processor.\n", engine->name);
         } else {
-            RKLog(">%s Moment method @ %p not recognized\n", engine->name, engine->momentProcessor);
+            RKLog(">%s Moment method = UserDefined @ %p\n", engine->name, engine->momentProcessor);
         }
     }
 
@@ -1149,7 +1152,7 @@ static void *pulseGathererV1(void *_in) {
         } else if (engine->momentProcessor == NULL || engine->momentProcessor == &RKNullProcessor) {
             RKLog(">%s Warning. No moment processor.\n", engine->name);
         } else {
-            RKLog(">%s Moment method @ %p not recognized\n", engine->name, engine->momentProcessor);
+            RKLog(">%s Moment method = UserDefined @ %p\n", engine->name, engine->momentProcessor);
         }
     }
 
