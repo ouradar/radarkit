@@ -12,5 +12,5 @@
 #define _RKVersionBranch_ ""
 #endif
 
-#define __RKVersion__ "6.8" _RKVersionBranch_
-#define __RKVersionNumber__ 60605
+#define __RKVersion__ "6.7" _RKVersionBranch_
+#define __RKVersionNumber__ 60700
